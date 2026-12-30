@@ -46,71 +46,50 @@ const ITEM_ICONS: Record<string, React.ComponentType<{ className?: string }>> = 
 
 export const Toolkit: React.FC = () => {
   return (
-    <section id="toolkit" className="relative py-20 sm:py-28 lg:py-32 bg-[#0A1B15] overflow-x-clip">
-      {/* Background atmospheric mountain texture */}
-      <img
-        src="/images/diary-bg.jpg"
-        alt="Misty forest background"
-        className="absolute inset-0 w-full h-full object-cover opacity-35"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A1B15]/95 via-[#0B1E18]/80 to-[#0B1D17]/88" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
+    <section id="toolkit" className="relative py-24 sm:py-32 bg-obsidian-dots overflow-x-clip border-t border-white/[0.06]">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
           {/* Left Sticky Header */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="h-px w-8 bg-[#D2B47C]/60" />
-              <span className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#D2B47C]">
-                Toolkit
-              </span>
-              <span className="h-px w-8 bg-[#D2B47C]/60" />
-            </div>
-
-            <h2 className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.06] text-[#F5F1E8] mb-5">
-              What I
-              <br />
-              <span className="text-[#DFC28C] font-normal italic">Work With.</span>
-            </h2>
-
-            <p className="text-sm sm:text-base text-[#C6CEC5] leading-relaxed max-w-xs mb-8">
-              A practical mix of development, marketing and creative tools that help me build, grow and bring ideas to life.
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#F5C576] mb-3.5">
+              // Tech Stack — 03
             </p>
-
-            <svg viewBox="0 0 180 24" fill="none" className="w-40 opacity-75">
-              <path d="M2 20 C 50 4, 120 2, 176 14" stroke="#D2B47C" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.04] text-white mb-4">
+              What I{' '}
+              <span className="font-editorial italic font-normal text-gold-gradient">
+                work with.
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xs">
+              A battle-tested mix of full-stack engineering, mobile publishing, marketing, and creative tools used to ship real products.
+            </p>
           </div>
 
-          {/* Right Cards Grid */}
-          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Right Bento Grid */}
+          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {TOOLKIT_GROUPS.map((group) => {
               const GroupIcon = GROUP_ICONS[group.icon];
               return (
                 <div
                   key={group.title}
-                  className="forest-card rounded-2xl p-6 sm:p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5"
+                  className="glass-bento rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <div className="flex items-start gap-3.5 mb-5">
-                    <div className="shrink-0 w-9 h-9 rounded-lg bg-[#D2B47C]/12 border border-[#D2B47C]/25 flex items-center justify-center text-[#DFC28C]">
+                    <div className="shrink-0 w-9 h-9 rounded-lg bg-[#F5C576]/12 border border-[#F5C576]/25 flex items-center justify-center text-[#F5C576]">
                       <GroupIcon className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="font-editorial text-xl sm:text-2xl text-[#F5F1E8] mb-1">
-                        {group.title}
-                      </h3>
-                      <p className="text-xs sm:text-[13px] text-[#AEB9B1] leading-relaxed">
-                        {group.description}
-                      </p>
+                      <h3 className="text-lg font-semibold text-white mb-0.5">{group.title}</h3>
+                      <p className="text-xs text-zinc-400 leading-relaxed">{group.description}</p>
                     </div>
                   </div>
 
-                  <div className="divide-y divide-white/[0.08] border-t border-white/[0.08]">
+                  <div className="divide-y divide-white/[0.06] border-t border-white/[0.06]">
                     {group.items.map((item) => {
                       const ItemIcon = ITEM_ICONS[item] || Layers;
                       return (
-                        <div key={item} className="flex items-center gap-3 py-3 text-sm text-[#E7E3D8]">
-                          <ItemIcon className="w-4 h-4 text-[#D2B47C]/75 shrink-0" />
+                        <div key={item} className="flex items-center gap-3 py-2.5 text-sm text-zinc-200">
+                          <ItemIcon className="w-4 h-4 text-[#F5C576]/80 shrink-0" />
                           <span>{item}</span>
                         </div>
                       );
@@ -120,23 +99,22 @@ export const Toolkit: React.FC = () => {
               );
             })}
 
-            {/* Full-width bottom Product Card */}
-            <div className="md:col-span-2 forest-card rounded-2xl p-6 sm:px-8 sm:py-6 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            {/* Full-width Product Card */}
+            <div className="md:col-span-2 glass-bento rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="shrink-0 w-10 h-10 rounded-lg bg-[#D2B47C]/12 border border-[#D2B47C]/25 flex items-center justify-center text-[#DFC28C]">
+                <div className="shrink-0 w-10 h-10 rounded-lg bg-[#F5C576]/12 border border-[#F5C576]/25 flex items-center justify-center text-[#F5C576]">
                   <Rocket className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-editorial text-xl sm:text-2xl text-[#F5F1E8]">Product</h3>
-                  <p className="text-xs sm:text-sm text-[#AEB9B1]">
-                    Turning ideas into practical, usable and scalable products.
+                  <h3 className="text-lg font-semibold text-white">Product &amp; MVP Execution</h3>
+                  <p className="text-xs sm:text-sm text-zinc-400">
+                    Taking ideas from blank screen to published Play Store apps &amp; live revenue platforms.
                   </p>
                 </div>
               </div>
-
-              <div className="sm:border-l sm:border-white/10 sm:pl-6 flex items-center gap-3 text-sm text-[#EFEAE0]">
-                <Box className="w-4 h-4 text-[#D2B47C]" />
-                <span>Product Planning and MVP Development</span>
+              <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#F5C576] shrink-0">
+                <Box className="w-4 h-4" />
+                <span>End-to-End</span>
               </div>
             </div>
           </div>

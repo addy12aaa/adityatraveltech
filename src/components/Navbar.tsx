@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteData';
 
 const NAV_LINKS = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Journeys', href: '#journeys' },
+  { label: 'Work', href: '#projects' },
+  { label: 'Stack', href: '#toolkit' },
   { label: 'Services', href: '#services' },
-  { label: 'Work Exchange', href: '#work-exchange' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Diary', href: '#diary' },
+  { label: 'Exchange', href: '#work-exchange' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -18,7 +18,7 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 36);
+      setScrolled(y > 32);
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0);
     };
@@ -43,98 +43,101 @@ export const Navbar: React.FC = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0A1E17]/95 backdrop-blur-xl border-b border-[#D2B47C]/15 py-2.5 shadow-2xl shadow-black/30'
-          : 'bg-transparent pt-3.5 sm:pt-5 pb-2'
-      }`}
+        scrolled ? 'pt-2.5 sm:pt-3' : 'pt-4 sm:pt-5'
+      } px-4 sm:px-6`}
     >
-      {/* Ultra-thin gold reading progress bar */}
+      {/* Razor-thin amber progress bar */}
       <div
-        className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#C4A062] via-[#E5CFA0] to-[#D2B47C] transition-[width] duration-100 pointer-events-none"
+        className="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-[#F5C576] via-[#FFF3D1] to-[#10B981] transition-[width] duration-100 pointer-events-none z-50"
         style={{ width: `${progress}%` }}
       />
 
-      <div
-        className={`mx-auto px-4 sm:px-8 transition-all duration-300 ${
-          scrolled ? 'max-w-7xl' : 'max-w-fit w-full sm:w-auto'
-        }`}
-      >
-        <nav
-          className={`flex items-center justify-between gap-6 sm:gap-10 lg:gap-12 transition-all duration-300 ${
-            scrolled
-              ? 'w-full'
-              : 'rounded-full bg-[#0E241D]/90 backdrop-blur-xl border border-[#D2B47C]/25 px-5 sm:px-8 py-2.5 sm:py-3 shadow-2xl shadow-black/45'
-          }`}
+      <nav className="mx-auto max-w-5xl rounded-full bg-[#0D1017]/82 backdrop-blur-2xl border border-white/[0.1] shadow-[0_12px_40px_rgba(0,0,0,0.65)] px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-4">
+        {/* Brand */}
+        <a
+          href="#top"
+          className="flex items-center gap-2.5 whitespace-nowrap group pl-1"
         >
-          <a
-            href="#top"
-            className="font-editorial text-lg sm:text-2xl tracking-tight whitespace-nowrap group flex items-baseline gap-1"
-          >
-            <span className="font-semibold text-[#F5F1E8]">{SITE_CONFIG.brandFirst}</span>
-            <span className="font-normal text-[#DFC28C] group-hover:text-[#F0DCAC] transition-colors">
+          <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#F5C576] to-[#B77D28] text-[#07080B] font-bold text-xs flex items-center justify-center shadow-lg">
+            AP
+          </span>
+          <span className="font-semibold tracking-tight text-sm sm:text-[15px] text-white">
+            {SITE_CONFIG.brandFirst}{' '}
+            <span className="text-zinc-400 font-normal group-hover:text-[#F5C576] transition-colors">
               {SITE_CONFIG.brandLast}
             </span>
-          </a>
+          </span>
+        </a>
 
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="relative text-[13px] lg:text-sm font-medium text-[#E5E0D5]/85 hover:text-[#DFC28C] transition-colors whitespace-nowrap py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-[#D2B47C] hover:after:w-full after:transition-all after:duration-200"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+        {/* Desktop Links */}
+        <div className="hidden md:flex items-center gap-1">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="px-3.5 py-1.5 rounded-full text-[13px] font-medium text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-all"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
 
-          {/* Mobile toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-[#F3EFE6] hover:border-[#D2B47C]/50 hover:text-[#DFC28C] transition-colors"
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
+        {/* Desktop CTA */}
+        <div className="hidden md:flex items-center">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-[#07080B] text-[13px] font-semibold hover:bg-[#F5C576] transition-colors shadow"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </nav>
-      </div>
+            <span>Let&apos;s Talk</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
 
-      {/* Full-screen polished mobile navigation drawer */}
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 text-zinc-200 hover:text-[#F5C576] transition-colors"
+          aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
+      </nav>
+
+      {/* Mobile full-screen glass drawer */}
       {mobileOpen && (
         <div
-          className="md:hidden fixed inset-0 top-[68px] z-40 bg-[#071410]/96 backdrop-blur-2xl flex flex-col justify-between px-6 py-8 animate-fade-in"
+          className="md:hidden fixed inset-0 top-[70px] z-40 bg-[#07080B]/97 backdrop-blur-2xl flex flex-col justify-between px-6 py-8 animate-fade-in"
           onClick={() => setMobileOpen(false)}
         >
-          <div className="space-y-2" onClick={(e) => e.stopPropagation()}>
-            <p className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#D2B47C] mb-4 px-2">
-              Navigate
+          <div className="space-y-1" onClick={(e) => e.stopPropagation()}>
+            <p className="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-[#F5C576] mb-4 px-2">
+              // Navigation
             </p>
             {NAV_LINKS.map((link, i) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between py-4 px-3 rounded-xl border-b border-white/10 text-xl font-editorial text-[#F5F1E8] hover:bg-[#132C24] hover:text-[#DFC28C] transition-colors"
+                className="flex items-center justify-between py-4 px-2 border-b border-white/[0.08] text-2xl font-medium tracking-tight text-white hover:text-[#F5C576] transition-colors"
               >
                 <span>{link.label}</span>
-                <span className="text-xs font-sans text-[#D2B47C]/70">0{i + 1}</span>
+                <span className="font-mono-tech text-xs text-zinc-500">0{i + 1}</span>
               </a>
             ))}
           </div>
 
-          <div className="space-y-4 pb-safe" onClick={(e) => e.stopPropagation()}>
+          <div className="space-y-3 pb-safe" onClick={(e) => e.stopPropagation()}>
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-full bg-[#D2B47C] text-[#0B1D17] text-sm font-semibold shadow-xl"
+              className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-full bg-white text-[#07080B] text-sm font-semibold shadow-xl"
             >
               <span>Start a Project</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4" />
             </a>
-            <p className="text-center text-xs text-[#9BA89F]">
+            <p className="text-center font-mono-tech text-[11px] text-zinc-500">
               {SITE_CONFIG.statusText} · {SITE_CONFIG.currentCity}
             </p>
           </div>

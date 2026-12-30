@@ -49,16 +49,16 @@ export function App() {
   )}`;
 
   return (
-    <div className="min-h-screen bg-[#0B1D17] text-[#F3EFE6] pb-[72px] md:pb-0">
+    <div className="min-h-screen bg-[#07080B] text-[#F4F4F5] pb-[72px] md:pb-0">
       <Navbar />
       <main>
         <Hero onInviteWorkExchange={handleInviteWorkExchange} />
-        <TravelDiary />
-        <CurrentlyHere onInviteClick={handleInviteWorkExchange} />
         <SelectedWork onEnquireProject={handleEnquireProject} />
-        <Toolkit />
-        <TravelJournal />
         <Services onSelectService={handleSelectService} />
+        <Toolkit />
+        <CurrentlyHere onInviteClick={handleInviteWorkExchange} />
+        <TravelDiary />
+        <TravelJournal />
         <WorkExchange onInviteWorkExchange={handleInviteWorkExchange} />
         <ContactSection
           preselectedType={enquiryType}
@@ -70,26 +70,26 @@ export function App() {
 
       {/* Sleek Mobile Quick-Action Bottom Dock */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pt-2 pb-safe pointer-events-none">
-        <div className="pointer-events-auto mx-auto max-w-sm rounded-full bg-[#0A1E17]/94 backdrop-blur-xl border border-[#D2B47C]/30 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.65)] grid grid-cols-3 gap-1">
+        <div className="pointer-events-auto mx-auto max-w-sm rounded-full bg-[#0C0F16]/94 backdrop-blur-2xl border border-white/[0.12] p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] grid grid-cols-3 gap-1">
           <a
             href="#projects"
-            className="flex items-center justify-center gap-1.5 min-h-[42px] rounded-full text-xs font-medium text-[#EFEAE0] hover:bg-white/10 active:scale-95 transition-all"
+            className="flex items-center justify-center gap-1.5 min-h-[42px] rounded-full text-xs font-medium text-zinc-200 hover:bg-white/10 active:scale-95 transition-all"
           >
-            <Briefcase className="w-3.5 h-3.5 text-[#D2B47C]" />
-            <span>Projects</span>
+            <Briefcase className="w-3.5 h-3.5 text-[#F5C576]" />
+            <span>Work</span>
           </a>
           <a
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-1.5 min-h-[42px] rounded-full text-xs font-medium text-[#EFEAE0] hover:bg-white/10 active:scale-95 transition-all"
+            className="flex items-center justify-center gap-1.5 min-h-[42px] rounded-full text-xs font-medium text-zinc-200 hover:bg-white/10 active:scale-95 transition-all"
           >
             <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
             <span>WhatsApp</span>
           </a>
           <a
             href="#contact"
-            className="flex items-center justify-center gap-1.5 min-h-[42px] rounded-full bg-[#D2B47C] text-[#0B1D17] text-xs font-semibold active:scale-95 transition-all shadow"
+            className="flex items-center justify-center gap-1.5 min-h-[42px] rounded-full bg-white text-[#07080B] text-xs font-semibold active:scale-95 transition-all shadow"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Hire Me</span>

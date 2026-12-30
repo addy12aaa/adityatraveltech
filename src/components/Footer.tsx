@@ -8,178 +8,160 @@ export const Footer: React.FC = () => {
   )}`;
 
   return (
-    <footer className="bg-[#071510] text-[#F3EFE6]">
-      {/* Winding mountain road CTA banner */}
-      <div className="relative py-20 sm:py-28 lg:py-32 overflow-x-clip">
-        <img
-          src="/images/cta-road-bg.jpg"
-          alt="Winding mountain road through misty pine forest"
-          className="absolute inset-0 w-full h-full object-cover opacity-70"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#071611]/95 via-[#0B1F18]/72 to-[#071611]/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071510] via-transparent to-[#071510]/35" />
+    <footer className="bg-[#050608] text-zinc-200 border-t border-white/[0.07]">
+      {/* Monumental closing CTA */}
+      <div className="relative overflow-x-clip py-20 sm:py-28">
+        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 w-[640px] h-[260px] rounded-full bg-[#F5C576]/[0.08] blur-[140px]" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
-          <div className="max-w-xl">
-            <h2 className="font-editorial text-4xl sm:text-5xl lg:text-[4rem] leading-[1.06] text-[#F5F1E8] mb-5">
-              Good work.
-              <br />
-              <span className="italic text-[#DFC28C] font-normal">Great journeys.</span>
-            </h2>
+        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center">
+          <p className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#F5C576] mb-4">
+            // Next Step
+          </p>
+          <h2 className="text-4xl sm:text-6xl lg:text-[4.5rem] font-bold tracking-[-0.04em] leading-[1.02] text-white mb-5">
+            Good work.{' '}
+            <span className="font-editorial italic font-normal text-gold-gradient">
+              Great journeys.
+            </span>
+          </h2>
+          <p className="text-sm sm:text-lg text-zinc-400 max-w-xl mx-auto mb-9 leading-relaxed">
+            A website to launch, an Android app to publish, a restaurant POS to deploy, or a stay to collaborate on. Let&apos;s build it.
+          </p>
 
-            <p className="text-sm sm:text-base text-[#D3D9CF] leading-relaxed mb-8 max-w-md">
-              A project to build, a story to tell, or a place to explore. Let&apos;s see where it takes us.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-6">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#D2B47C] text-[#0B1D17] text-sm font-semibold hover:bg-[#E5CFA0] transition-all shadow-lg hover:-translate-y-0.5"
-              >
-                <span>Let&apos;s create something</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#EFEAE0] border-b border-[#EFEAE0]/35 pb-1 hover:text-[#DFC28C] hover:border-[#DFC28C] transition-colors"
-              >
-                <span>Explore my work</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-8 py-3.5 rounded-full bg-white text-[#07080B] text-sm font-semibold hover:bg-[#F5C576] transition-all shadow-xl"
+            >
+              <span>Let&apos;s create something</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3.5 rounded-full bg-white/[0.05] border border-white/[0.14] text-sm font-medium text-white hover:border-[#F5C576]/60 hover:text-[#F5C576] transition-all"
+            >
+              <span>View Live Projects</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Main 4-column footer */}
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Brand column */}
+      {/* Clean 4-column footer */}
+      <div className="border-t border-white/[0.07]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4">
-            <a href="#top" className="font-editorial text-2xl sm:text-3xl inline-block mb-4">
-              <span className="font-semibold text-[#F5F1E8]">{SITE_CONFIG.brandFirst}</span>{' '}
-              <span className="italic text-[#DFC28C] font-normal">{SITE_CONFIG.brandLast}.</span>
+            <a href="#top" className="flex items-center gap-2.5 mb-4">
+              <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#F5C576] to-[#B77D28] text-[#07080B] font-bold text-xs flex items-center justify-center">
+                AP
+              </span>
+              <span className="font-semibold text-lg text-white">
+                {SITE_CONFIG.brandFirst}{' '}
+                <span className="text-zinc-400 font-normal">{SITE_CONFIG.brandLast}</span>
+              </span>
             </a>
 
-            <p className="text-sm text-[#B7C2BA] leading-relaxed max-w-xs mb-6">
-              Traveller, creator and digital problem solver — building on the road.
+            <p className="text-sm text-zinc-400 leading-relaxed max-w-xs mb-5">
+              Full-stack builder, Google Play Store publisher, and traveller shipping real products from the road.
             </p>
 
-            <div className="flex items-center gap-2 text-xs text-[#C6CFC7] mb-3">
-              <MapPin className="w-3.5 h-3.5 text-[#D2B47C]" />
-              <span className="uppercase tracking-[0.14em]">{SITE_CONFIG.currentCity}</span>
-              <span className="text-white/25">|</span>
-              <span>On the road</span>
-            </div>
-
-            <div className="flex items-center gap-2 text-xs text-[#B7C2BA]">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>{SITE_CONFIG.statusText}</span>
+            <div className="flex items-center gap-2 font-mono-tech text-[11px] text-zinc-400">
+              <MapPin className="w-3.5 h-3.5 text-[#F5C576]" />
+              <span>{SITE_CONFIG.currentCity} · Remote</span>
             </div>
           </div>
 
-          {/* Explore */}
           <div className="lg:col-span-2">
-            <h4 className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#D2B47C] mb-5">
-              Explore
+            <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#F5C576] mb-4">
+              Navigate
             </h4>
-            <ul className="space-y-3 text-sm text-[#CFD5CC]">
+            <ul className="space-y-2.5 text-sm text-zinc-400">
               {[
-                { label: 'Projects', href: '#projects' },
-                { label: 'Journeys', href: '#journeys' },
+                { label: 'Work', href: '#projects' },
                 { label: 'Services', href: '#services' },
-                { label: 'Work Exchange', href: '#work-exchange' },
+                { label: 'Stack', href: '#toolkit' },
+                { label: 'Diary', href: '#diary' },
                 { label: 'Contact', href: '#contact' },
               ].map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="inline-flex items-center gap-1.5 hover:text-[#DFC28C] transition-colors group"
-                  >
-                    <span>{link.label}</span>
-                    <ArrowRight className="w-3 h-3 opacity-55 group-hover:translate-x-0.5 transition-transform" />
+                  <a href={link.href} className="hover:text-white transition-colors">
+                    {link.label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* What I Do */}
           <div className="lg:col-span-3">
-            <h4 className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#D2B47C] mb-5">
-              What I Do
+            <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#F5C576] mb-4">
+              Live Products
             </h4>
-            <ul className="space-y-3 text-sm text-[#CFD5CC]">
-              {[
-                'Website Development',
-                'Digital Marketing',
-                'Social Media Management',
-                'Meta Ads',
-                'Graphic Design',
-              ].map((item) => (
-                <li key={item}>
-                  <a
-                    href="#services"
-                    className="inline-flex items-center gap-1.5 hover:text-[#DFC28C] transition-colors group"
-                  >
-                    <span>{item}</span>
-                    <ArrowRight className="w-3 h-3 opacity-55 group-hover:translate-x-0.5 transition-transform" />
-                  </a>
-                </li>
-              ))}
+            <ul className="space-y-2.5 text-sm text-zinc-400">
+              <li>
+                <a href="https://freshrush.in" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  FreshRush.in ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://play.google.com/store/apps/details?id=com.freshrush.customer" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  FreshRush App ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://play.google.com/store/apps/details?id=com.travoxa.app" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  Travoxa AI App ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://musafircafe.vercel.app" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  Musafir Cafe + POS ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://budge-budge-college-alert.vercel.app" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  Budge Budge Alert ↗
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Stay Connected */}
           <div className="lg:col-span-3">
-            <h4 className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#D2B47C] mb-5">
-              Stay Connected
+            <h4 className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#F5C576] mb-4">
+              Connect
             </h4>
 
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="inline-flex items-center gap-2 text-sm text-[#E5E0D5] hover:text-[#DFC28C] transition-colors mb-5 break-all"
+              className="inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-[#F5C576] transition-colors mb-4 break-all"
             >
-              <Mail className="w-4 h-4 text-[#D2B47C] shrink-0" />
+              <Mail className="w-4 h-4 text-[#F5C576] shrink-0" />
               <span>{SITE_CONFIG.email}</span>
             </a>
 
-            <div className="flex flex-wrap gap-2.5 mb-4">
+            <div className="flex flex-wrap gap-2">
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 text-xs font-medium text-[#EFEAE0] hover:border-[#D2B47C] hover:text-[#DFC28C] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.12] text-xs font-medium text-white hover:border-emerald-400/60 transition-colors"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#D2B47C]" />
-                <span>Chat on WhatsApp</span>
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                <span>WhatsApp</span>
               </a>
-
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 text-xs font-medium text-[#EFEAE0] hover:border-[#D2B47C] hover:text-[#DFC28C] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.12] text-xs font-medium text-white hover:border-[#F5C576]/60 transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-[#D2B47C]" />
-                <span>Email Me</span>
+                <Mail className="w-3.5 h-3.5 text-[#F5C576]" />
+                <span>Email</span>
               </a>
             </div>
-
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#D2B47C] text-[#0B1D17] text-xs font-semibold hover:bg-[#E5CFA0] transition-colors"
-            >
-              <span>Send an enquiry</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="border-t border-white/[0.07]">
-          <div className="max-w-7xl mx-auto px-6 sm:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8E9C93]">
+        <div className="border-t border-white/[0.06]">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
             <p>© {new Date().getFullYear()} {SITE_CONFIG.fullName}. All rights reserved.</p>
-            <p>Crafted with curiosity — on the road across India.</p>
+            <p className="font-mono-tech text-[11px]">Built with React · TypeScript · Vercel</p>
           </div>
         </div>
       </div>

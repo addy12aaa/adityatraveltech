@@ -1,61 +1,30 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Compass } from 'lucide-react';
+import { ArrowRight, Compass } from 'lucide-react';
 
 export const TravelJournal: React.FC = () => {
   return (
-    <section id="journeys" className="relative py-28 sm:py-36 bg-[#0B1D17] overflow-hidden">
-      {/* Dramatic Himalayan Sunrise Background */}
-      <img
-        src="/images/journal-bg.jpg"
-        alt="Traveller overlooking sunrise Himalayan valley"
-        className="absolute inset-0 w-full h-full object-cover opacity-58"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A1C16]/94 via-[#0C2019]/72 to-[#0A1C16]/45" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1D17] via-transparent to-[#0B1D17]/55" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
-        <div className="max-w-xl mb-16">
-          <div className="flex items-center gap-3 mb-4">
-            <Compass className="w-4 h-4 text-[#D2B47C]" />
-            <span className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#D2B47C]">
-              Travel Journal
-            </span>
-            <span className="h-px w-10 bg-[#D2B47C]/50" />
+    <section id="journeys" className="relative py-20 sm:py-24 bg-obsidian-grid overflow-x-clip border-t border-white/[0.06]">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="glass-bento rounded-3xl p-7 sm:p-10 lg:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#F5C576] mb-3">
+              <Compass className="w-3.5 h-3.5" />
+              <span>// Travel Journal</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2.5">
+              Stories from{' '}
+              <span className="font-editorial italic font-normal text-gold-gradient">the road.</span>
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Journeys are being written — check back soon for real field notes from building products across India.
+            </p>
           </div>
 
-          <h2 className="font-editorial text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] text-[#F5F1E8] mb-5">
-            Stories from
-            <br />
-            <span className="italic text-[#DFC28C] font-normal">the Road.</span>
-          </h2>
-
-          <p className="text-sm sm:text-base text-[#D4DACF] leading-relaxed mb-8 max-w-md">
-            Real travel stories and experiences from my journeys across India.
-          </p>
-
-          <a
-            href="#diary"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#D2B47C] text-[#0B1D17] text-sm font-semibold hover:bg-[#E5CFA0] transition-colors shadow-lg"
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>View Travel Diary</span>
-          </a>
-        </div>
-
-        {/* Clean honest state — no fake demo stories */}
-        <div className="border-y border-white/15 py-10 mb-14">
-          <p className="text-sm sm:text-base text-[#CBD3CB]">
-            Journeys are being written — check back soon.
-          </p>
-        </div>
-
-        <div className="flex justify-center">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#D2B47C] text-[#0B1D17] text-sm font-semibold hover:bg-[#E5CFA0] transition-colors shadow-xl"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-white/[0.06] border border-white/[0.14] text-sm font-medium text-white hover:border-[#F5C576] hover:text-[#F5C576] transition-colors shrink-0 self-start md:self-auto"
           >
-            <BookOpen className="w-4 h-4" />
-            <span>Explore Real Projects</span>
+            <span>Explore Live Work</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

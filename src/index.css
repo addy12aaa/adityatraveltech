@@ -5,54 +5,89 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0B1D17;
-    color: #F3EFE6;
+    background-color: #07080B;
+    color: #F4F4F5;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
+    background-color: #07080B;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  /* Keep taps crisp on mobile devices */
   a, button {
     -webkit-tap-highlight-color: transparent;
   }
 }
 
 .font-editorial {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif;
 }
 
 .font-display-serif {
   font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif;
 }
 
-/* Subtle paper grain overlay for cream sections */
-.paper-texture {
-  background-color: #F4EFE4;
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Signature architectural hairline grid canvas */
+.bg-obsidian-grid {
+  background-color: #07080B;
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(210, 180, 124, 0.1) 0%, transparent 42%),
-    radial-gradient(circle at 88% 82%, rgba(19, 44, 36, 0.06) 0%, transparent 46%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-/* Luxury glass forest cards */
-.forest-card {
-  background: linear-gradient(155deg, rgba(20, 48, 39, 0.88) 0%, rgba(10, 27, 21, 0.94) 100%);
-  border: 1px solid rgba(210, 180, 124, 0.16);
-  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.65);
+/* Subtle dot canvas for alternating sections */
+.bg-obsidian-dots {
+  background-color: #0A0C10;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.forest-card:hover {
-  border-color: rgba(210, 180, 124, 0.45);
-  box-shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.78);
+/* World-class frosted glass card with top specular highlight */
+.glass-bento {
+  position: relative;
+  background: linear-gradient(160deg, rgba(22, 26, 35, 0.78) 0%, rgba(11, 13, 18, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 60px -24px rgba(0, 0, 0, 0.85);
 }
 
-/* Hide scrollbars cleanly for horizontal mobile pill rails */
+.glass-bento:hover {
+  border-color: rgba(245, 197, 118, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 197, 118, 0.2),
+    0 28px 70px -20px rgba(0, 0, 0, 0.92);
+}
+
+/* Gold champagne gradient text */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #FFF3D1 0%, #F5C576 45%, #D99B42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Silver/white crisp display gradient */
+.text-silver-gradient {
+  background: linear-gradient(180deg, #FFFFFF 0%, #B4B8C4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hide scrollbars cleanly for horizontal pill rails */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -62,61 +97,59 @@
   scrollbar-width: none;
 }
 
-/* Gold shimmer accent line */
-.gold-divider {
-  background: linear-gradient(
-    90deg,
-    rgba(210, 180, 124, 0) 0%,
-    rgba(210, 180, 124, 0.7) 50%,
-    rgba(210, 180, 124, 0) 100%
-  );
+/* Safe area padding for notched phones */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
-/* Polaroid tape */
-.polaroid-tape {
-  background: rgba(226, 214, 188, 0.78);
-  box-shadow: 0 2px 6px rgba(11, 29, 23, 0.1);
-  backdrop-filter: blur(2px);
+/* Infinite marquee ticker */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-/* Custom desktop scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
 }
 
-::-webkit-scrollbar-track {
-  background: #071410;
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #274F41;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #D2B47C;
-}
-
-/* Smooth keyframes */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes subtlePulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(210, 180, 124, 0.25); }
-  50% { box-shadow: 0 0 28px 0 rgba(210, 180, 124, 0.2); }
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
 }
 
-.glow-gold-soft {
-  animation: subtlePulseGlow 4.5s ease-in-out infinite;
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
 }
 
-/* Respect safe area on notched phones */
-.pb-safe {
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+/* Sleek custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272B36;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F5C576;
 }

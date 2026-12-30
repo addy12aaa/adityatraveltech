@@ -7,7 +7,6 @@ import {
   Laptop,
   MessageCircle,
   MessageSquare,
-  Mountain,
   Send,
   ShieldCheck,
 } from 'lucide-react';
@@ -31,10 +30,10 @@ const ENQUIRY_CARDS: {
   subtitle: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { type: 'Freelance project', title: 'Project Enquiry', subtitle: 'Website, app, design', icon: Laptop },
-  { type: 'Work Exchange', title: 'Work Exchange', subtitle: 'Stay, volunteer, collaborate', icon: Handshake },
-  { type: 'Service Request', title: 'Service Request', subtitle: 'Marketing, ads, GMB', icon: Briefcase },
-  { type: 'General Enquiry', title: 'General Enquiry', subtitle: 'Ideas, partnerships, others', icon: MessageSquare },
+  { type: 'Freelance project', title: 'Project Enquiry', subtitle: 'Website, app, POS', icon: Laptop },
+  { type: 'Work Exchange', title: 'Work Exchange', subtitle: 'Stay, volunteer, collab', icon: Handshake },
+  { type: 'Service Request', title: 'Service Request', subtitle: 'Meta ads, GMB, reels', icon: Briefcase },
+  { type: 'General Enquiry', title: 'General Enquiry', subtitle: 'Ideas & partnerships', icon: MessageSquare },
 ];
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
@@ -71,7 +70,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const formattedWhatsappMessage = () => {
     const lines = [
-      `Hi Aditya! New ${enquiryType} from your website:`,
+      `Hi Aditya! New ${enquiryType} from your portfolio:`,
       `Name: ${name}`,
       `Email: ${email}`,
       phone ? `Phone: ${phone}` : '',
@@ -83,39 +82,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 bg-[#0A1C16] overflow-hidden">
-      {/* Moody dusk background */}
-      <img
-        src="/images/diary-bg.jpg"
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover opacity-35"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F18]/92 via-[#0B1D17]/88 to-[#071511]/95" />
+    <section id="contact" className="relative py-24 sm:py-32 bg-obsidian-grid overflow-x-clip border-t border-white/[0.06]">
+      <div className="pointer-events-none absolute left-1/4 bottom-0 w-[480px] h-[340px] rounded-full bg-[#6366F1]/[0.08] blur-[150px]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-          {/* Left column */}
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left intro */}
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="h-px w-8 bg-[#D2B47C]/60" />
-              <span className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#D2B47C]">
-                Enquiry
-              </span>
-              <span className="h-px w-8 bg-[#D2B47C]/60" />
-            </div>
-
-            <h2 className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.06] text-[#F5F1E8] mb-5">
-              Have something
-              <br />
-              <span className="italic text-[#DFC28C] font-normal">in mind?</span>
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.24em] text-[#F5C576] mb-3.5">
+              // Contact — 05
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.04] text-white mb-4">
+              Have something{' '}
+              <span className="font-editorial italic font-normal text-gold-gradient">in mind?</span>
             </h2>
-
-            <p className="text-sm sm:text-base text-[#C8CFC6] leading-relaxed mb-9 max-w-md">
-              Tell me about your project, property, collaboration or idea. I usually reply within a couple of days.
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-8 max-w-md">
+              Tell me about your website, app, restaurant POS, property, or campaign idea. Direct response on WhatsApp or Email.
             </p>
 
-            {/* 2x2 interactive enquiry type selector cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {ENQUIRY_CARDS.map((card) => {
                 const Icon = card.icon;
                 const active = enquiryType === card.type;
@@ -129,16 +114,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     }}
                     className={`text-left p-4 rounded-xl border transition-all duration-200 flex items-start gap-3 ${
                       active
-                        ? 'bg-[#122D24]/95 border-[#D2B47C]/70 shadow-lg'
-                        : 'bg-[#0C2019]/75 border-white/10 hover:border-[#D2B47C]/35'
+                        ? 'bg-[#141822] border-[#F5C576]/70 shadow-lg'
+                        : 'bg-white/[0.03] border-white/[0.08] hover:border-white/25'
                     }`}
                   >
-                    <Icon
-                      className={`w-4 h-4 mt-0.5 shrink-0 ${active ? 'text-[#DFC28C]' : 'text-[#A6B3AA]'}`}
-                    />
+                    <Icon className={`w-4 h-4 mt-0.5 shrink-0 ${active ? 'text-[#F5C576]' : 'text-zinc-500'}`} />
                     <div>
-                      <p className="text-sm font-medium text-[#F5F1E8]">{card.title}</p>
-                      <p className="text-[11px] text-[#9BA89F] mt-0.5">{card.subtitle}</p>
+                      <p className="text-sm font-semibold text-white">{card.title}</p>
+                      <p className="text-[11px] text-zinc-400 mt-0.5">{card.subtitle}</p>
                     </div>
                   </button>
                 );
@@ -146,19 +129,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Form Card */}
+          {/* Right Form Console */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl bg-[#0D231C]/92 backdrop-blur-md border border-[#D2B47C]/22 p-6 sm:p-9 shadow-2xl">
-              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
-                <div className="flex items-center gap-3">
-                  <Send className="w-5 h-5 text-[#DFC28C]" />
-                  <h3 className="font-editorial text-2xl sm:text-[1.85rem] italic text-[#F5F1E8]">
-                    Send an Enquiry
-                  </h3>
+            <div className="glass-bento rounded-3xl p-6 sm:p-9">
+              <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-5 mb-6">
+                <div className="flex items-center gap-2.5">
+                  <Send className="w-4 h-4 text-[#F5C576]" />
+                  <h3 className="text-xl font-semibold text-white">Send an Enquiry</h3>
                 </div>
-                <div className="w-10 h-10 rounded-full border border-[#D2B47C]/35 bg-[#D2B47C]/10 flex items-center justify-center text-[#DFC28C]">
-                  <Mountain className="w-4 h-4" />
-                </div>
+                <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                  Direct Reply
+                </span>
               </div>
 
               {submitted ? (
@@ -166,18 +147,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 mb-5">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
-                  <h4 className="font-editorial text-2xl sm:text-3xl text-[#F5F1E8] mb-2.5">
-                    Enquiry ready, {name}!
-                  </h4>
-                  <p className="text-sm text-[#C3CCC4] max-w-md mx-auto mb-7 leading-relaxed">
-                    Thank you for reaching out about <strong className="text-[#DFC28C]">{enquiryType}</strong>. Send it directly on WhatsApp or Email for the fastest reply.
+                  <h4 className="text-2xl font-bold text-white mb-2">Ready to send, {name}!</h4>
+                  <p className="text-sm text-zinc-400 max-w-md mx-auto mb-7 leading-relaxed">
+                    Choose WhatsApp or Email below to send your <strong className="text-[#F5C576]">{enquiryType}</strong> directly.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <a
                       href={formattedWhatsappMessage()}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D2B47C] text-[#0B1D17] text-sm font-semibold hover:bg-[#E5CFA0] transition-colors"
+                      className="inline-flex items-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-white text-[#07080B] text-sm font-semibold hover:bg-[#F5C576] transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Send on WhatsApp</span>
@@ -188,7 +167,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       )}&body=${encodeURIComponent(
                         `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${company}\nService: ${service}\n\n${message}`
                       )}`}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/25 text-[#F3EFE6] text-sm font-medium hover:border-[#D2B47C] transition-colors"
+                      className="inline-flex items-center gap-2 min-h-[46px] px-6 py-3 rounded-full border border-white/20 text-zinc-100 text-sm font-medium hover:border-[#F5C576] transition-colors"
                     >
                       <span>Open in Email</span>
                     </a>
@@ -199,22 +178,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       setSubmitted(false);
                       setMessage('');
                     }}
-                    className="mt-6 text-xs text-[#9BA89F] underline hover:text-[#DFC28C]"
+                    className="mt-6 text-xs text-zinc-400 underline hover:text-[#F5C576]"
                   >
-                    Edit enquiry details
+                    Edit details
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8C3B6] mb-2">
+                      <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-zinc-400 mb-2">
                         Enquiry Type
                       </label>
                       <select
                         value={enquiryType}
                         onChange={(e) => setEnquiryType(e.target.value as EnquiryType)}
-                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#090B10] border border-white/[0.12] px-3.5 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-[#F5C576] transition-colors"
                       >
                         <option value="Freelance project">Freelance project</option>
                         <option value="Work Exchange">Work Exchange</option>
@@ -224,13 +203,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8C3B6] mb-2">
+                      <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-zinc-400 mb-2">
                         Service (Optional)
                       </label>
                       <select
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#090B10] border border-white/[0.12] px-3.5 py-2.5 text-base sm:text-sm text-white focus:outline-none focus:border-[#F5C576] transition-colors"
                       >
                         <option value="">—</option>
                         {SERVICES.map((s) => (
@@ -244,7 +223,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8C3B6] mb-2">
+                      <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-zinc-400 mb-2">
                         Name
                       </label>
                       <input
@@ -253,12 +232,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your full name"
-                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#090B10] border border-white/[0.12] px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#F5C576] transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8C3B6] mb-2">
+                      <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-zinc-400 mb-2">
                         Email
                       </label>
                       <input
@@ -267,14 +246,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#090B10] border border-white/[0.12] px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#F5C576] transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8C3B6] mb-2">
+                      <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-zinc-400 mb-2">
                         Phone / WhatsApp
                       </label>
                       <input
@@ -282,12 +261,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Your contact number"
-                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#090B10] border border-white/[0.12] px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#F5C576] transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8C3B6] mb-2">
+                      <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-zinc-400 mb-2">
                         Company (Optional)
                       </label>
                       <input
@@ -295,13 +274,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Your company or brand"
-                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#090B10] border border-white/[0.12] px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#F5C576] transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8C3B6] mb-2">
+                    <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-zinc-400 mb-2">
                       Message
                     </label>
                     <textarea
@@ -309,24 +288,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Tell me about your requirement, idea or project..."
-                      className="w-full rounded-xl bg-[#091913] border border-white/15 px-3.5 py-3 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors resize-none"
+                      placeholder="Tell me about your requirement, idea, or project..."
+                      className="w-full rounded-xl bg-[#090B10] border border-white/[0.12] px-3.5 py-3 text-base sm:text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#F5C576] transition-colors resize-none"
                     />
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#D2B47C] text-[#0B1D17] text-sm font-semibold hover:bg-[#E5CFA0] transition-all shadow-lg hover:-translate-y-0.5"
+                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-white text-[#07080B] text-sm font-semibold hover:bg-[#F5C576] transition-all shadow-lg hover:-translate-y-0.5"
                     >
                       <Send className="w-4 h-4" />
                       <span>Send enquiry</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 
-                    <div className="flex items-start gap-2 text-[11px] text-[#96A59C] max-w-[240px]">
-                      <ShieldCheck className="w-4 h-4 text-[#D2B47C] shrink-0 mt-0.5" />
-                      <span>Your information is kept private and only used to respond to your enquiry.</span>
+                    <div className="flex items-start gap-2 text-[11px] text-zinc-500 max-w-[230px]">
+                      <ShieldCheck className="w-4 h-4 text-[#F5C576] shrink-0 mt-0.5" />
+                      <span>Private &amp; used only to reply to your enquiry.</span>
                     </div>
                   </div>
                 </form>
