@@ -57,9 +57,9 @@ export const SITE_CONFIG = {
   currentCity: 'KOLKATA',
   currentLocationDetail: 'Kolkata, West Bengal · India',
   openFor: 'Projects & work exchange',
-  email: 'pathakumashankar41@gmail.com',
-  phone: '+91 98765 43210',
-  whatsappNumber: '919876543210',
+  email: 'addy12aaa@gmail.com',
+  phone: '+91 74494 43669',
+  whatsappNumber: '917449443669',
   instagramHandle: 'aditya.traveltech',
   instagramUrl: 'https://instagram.com/aditya.traveltech',
   whatsappPrefill:

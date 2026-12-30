@@ -1,8 +1,13 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenAdmin: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
+  const { siteConfig: SITE_CONFIG } = useSiteData();
   const whatsappHref = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     SITE_CONFIG.whatsappPrefill
   )}`;
@@ -170,7 +175,16 @@ export const Footer: React.FC = () => {
         <div className="border-t border-white/[0.06]">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
             <p>© {new Date().getFullYear()} {SITE_CONFIG.fullName}. All rights reserved.</p>
-            <p className="font-mono-tech text-[11px]">Built with React · TypeScript · Vercel</p>
+            <div className="flex items-center gap-4">
+              <p className="font-mono-tech text-[11px]">Built with React · TypeScript · Vercel</p>
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className="font-mono-tech text-[11px] text-zinc-600 hover:text-[#F5C576] transition-colors"
+              >
+                Admin
+              </button>
+            </div>
           </div>
         </div>
       </div>

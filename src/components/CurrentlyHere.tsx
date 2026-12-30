@@ -1,12 +1,13 @@
 import React from 'react';
 import { ArrowRight, Compass, Handshake, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 interface CurrentlyHereProps {
   onInviteClick: () => void;
 }
 
 export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) => {
+  const { siteConfig: SITE_CONFIG } = useSiteData();
   const whatsappHref = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     SITE_CONFIG.whatsappPrefill
   )}`;

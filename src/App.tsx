@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Briefcase, MessageCircle, Send } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -11,12 +11,49 @@ import { Services } from './components/Services';
 import { WorkExchange } from './components/WorkExchange';
 import { ContactSection, EnquiryType } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { SITE_CONFIG } from './data/siteData';
+import { AdminPanel } from './components/AdminPanel';
+import { useSiteData } from './context/SiteDataContext';
+
+function isAdminRoute() {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.location.pathname.startsWith('/admin') ||
+    window.location.hash === '#admin'
+  );
+}
 
 export function App() {
+  const { siteConfig } = useSiteData();
+  const [showAdmin, setShowAdmin] = useState<boolean>(() => isAdminRoute());
   const [enquiryType, setEnquiryType] = useState<EnquiryType>('Freelance project');
   const [selectedService, setSelectedService] = useState<string>('');
   const [prefillMessage, setPrefillMessage] = useState<string>('');
+
+  useEffect(() => {
+    const syncRoute = () => setShowAdmin(isAdminRoute());
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, []);
+
+  const openAdmin = () => {
+    window.history.pushState({}, '', '/admin');
+    setShowAdmin(true);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const exitAdmin = () => {
+    window.history.pushState({}, '', '/');
+    setShowAdmin(false);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  if (showAdmin) {
+    return <AdminPanel onExit={exitAdmin} />;
+  }
 
   const scrollToContact = () => {
     const el = document.getElementById('contact');
@@ -26,7 +63,9 @@ export function App() {
   const handleInviteWorkExchange = () => {
     setEnquiryType('Work Exchange');
     setSelectedService('');
-    setPrefillMessage("Hi Aditya, I'd love to invite you for a work exchange collaboration at our property/project.");
+    setPrefillMessage(
+      "Hi Aditya, I'd love to invite you for a work exchange collaboration at our property/project."
+    );
     scrollToContact();
   };
 
@@ -40,12 +79,14 @@ export function App() {
   const handleEnquireProject = (projectTitle: string) => {
     setEnquiryType('Freelance project');
     setSelectedService('Website Development');
-    setPrefillMessage(`Hi Aditya, I saw your "${projectTitle}" project and would love to build something similar.`);
+    setPrefillMessage(
+      `Hi Aditya, I saw your "${projectTitle}" project and would love to build something similar.`
+    );
     scrollToContact();
   };
 
-  const whatsappHref = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    SITE_CONFIG.whatsappPrefill
+  const whatsappHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+    siteConfig.whatsappPrefill
   )}`;
 
   return (
@@ -66,7 +107,7 @@ export function App() {
           prefillMessage={prefillMessage}
         />
       </main>
-      <Footer />
+      <Footer onOpenAdmin={openAdmin} />
 
       {/* Sleek Mobile Quick-Action Bottom Dock */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pt-2 pb-safe pointer-events-none">

@@ -11,7 +11,7 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react';
-import { SERVICES, SITE_CONFIG } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 export type EnquiryType =
   | 'Freelance project'
@@ -42,6 +42,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   preselectedService,
   prefillMessage,
 }) => {
+  const { services: SERVICES, siteConfig: SITE_CONFIG, addEnquiry } = useSiteData();
   const [enquiryType, setEnquiryType] = useState<EnquiryType>('Freelance project');
   const [service, setService] = useState('');
   const [name, setName] = useState('');
@@ -66,6 +67,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+    addEnquiry({ enquiryType, service, name, email, phone, company, message });
     setSubmitted(true);
   };
 

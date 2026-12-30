@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Handshake, Instagram, MapPin, Sparkles } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 interface HeroProps {
   onInviteWorkExchange: () => void;
@@ -26,6 +26,7 @@ const STATS = [
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onInviteWorkExchange }) => {
+  const { siteConfig: SITE_CONFIG } = useSiteData();
   return (
     <section
       id="top"

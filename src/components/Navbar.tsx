@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { SITE_CONFIG } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 const NAV_LINKS = [
   { label: 'Work', href: '#projects' },
@@ -11,6 +11,7 @@ const NAV_LINKS = [
 ];
 
 export const Navbar: React.FC = () => {
+  const { siteConfig: SITE_CONFIG } = useSiteData();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);

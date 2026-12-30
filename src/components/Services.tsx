@@ -12,7 +12,8 @@ import {
   Smartphone,
   Video,
 } from 'lucide-react';
-import { SERVICES, ServiceItem } from '../data/siteData';
+import { ServiceItem } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 const SERVICE_ICONS: Record<ServiceItem['icon'], React.ComponentType<{ className?: string }>> = {
   code: Code2,
@@ -31,6 +32,7 @@ interface ServicesProps {
 }
 
 export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
+  const { services: SERVICES } = useSiteData();
   return (
     <section id="services" className="relative py-24 sm:py-32 bg-obsidian-grid overflow-x-clip border-t border-white/[0.06]">
       <div className="pointer-events-none absolute right-0 top-1/3 w-[440px] h-[440px] rounded-full bg-[#10B981]/[0.07] blur-[140px]" />

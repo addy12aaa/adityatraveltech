@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Instagram, MapPin, Mountain, X } from 'lucide-react';
-import { DIARY_MOMENTS, DiaryMoment, SITE_CONFIG } from '../data/siteData';
+import { DiaryMoment } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 export const TravelDiary: React.FC = () => {
+  const { diaryMoments: DIARY_MOMENTS, siteConfig: SITE_CONFIG } = useSiteData();
   const [activeIndex, setActiveIndex] = useState(1);
   const [selectedMoment, setSelectedMoment] = useState<DiaryMoment | null>(null);
   const [stepPx, setStepPx] = useState(280);

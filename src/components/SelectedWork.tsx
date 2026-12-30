@@ -11,7 +11,8 @@ import {
   Smartphone,
   X,
 } from 'lucide-react';
-import { PROJECTS, ProjectItem, ProjectLink } from '../data/siteData';
+import { ProjectItem, ProjectLink } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 const CATEGORIES = [
   'All',
@@ -41,6 +42,7 @@ const LinkIcon: React.FC<{ kind: ProjectLink['kind']; className?: string }> = ({
 };
 
 export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) => {
+  const { projects: PROJECTS } = useSiteData();
   const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
