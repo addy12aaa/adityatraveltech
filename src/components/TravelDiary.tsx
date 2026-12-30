@@ -15,10 +15,10 @@ export const TravelDiary: React.FC = () => {
   useEffect(() => {
     const updateStep = () => {
       const w = window.innerWidth;
-      if (w < 480) setStepPx(110);
-      else if (w < 768) setStepPx(175);
+      if (w < 480) setStepPx(125);
+      else if (w < 768) setStepPx(190);
       else if (w < 1024) setStepPx(235);
-      else setStepPx(295);
+      else setStepPx(275);
     };
     updateStep();
     window.addEventListener('resize', updateStep);
@@ -91,11 +91,11 @@ export const TravelDiary: React.FC = () => {
           </div>
         </div>
 
-        {/* Touch-enabled 3D Fan Carousel */}
+        {/* Touch-enabled 3D Fan Carousel — sized to match real portrait travel photos */}
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative h-[280px] sm:h-[380px] lg:h-[420px] flex items-center justify-center perspective-[1400px] mb-10 touch-pan-y select-none overflow-x-clip"
+          className="relative h-[400px] sm:h-[460px] lg:h-[500px] flex items-center justify-center perspective-[1400px] mb-10 touch-pan-y select-none overflow-x-clip"
         >
           {DIARY_MOMENTS.map((moment, idx) => {
             const offset = getOffset(idx);
@@ -105,8 +105,8 @@ export const TravelDiary: React.FC = () => {
 
             const translateX = offset * stepPx;
             const rotateY = offset * -14;
-            const scale = isActive ? 1 : absOffset === 1 ? 0.82 : 0.68;
-            const opacity = isActive ? 1 : absOffset === 1 ? 0.48 : absOffset === 2 ? 0.16 : 0;
+            const scale = isActive ? 1 : absOffset === 1 ? 0.84 : 0.7;
+            const opacity = isActive ? 1 : absOffset === 1 ? 0.55 : absOffset === 2 ? 0.2 : 0;
             const zIndex = 30 - absOffset * 10;
 
             return (
@@ -119,17 +119,19 @@ export const TravelDiary: React.FC = () => {
                   zIndex,
                   pointerEvents: visible ? 'auto' : 'none',
                 }}
-                className={`absolute w-[84vw] max-w-[330px] sm:w-[440px] sm:max-w-none md:w-[530px] h-[250px] sm:h-[330px] md:h-[360px] rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 ease-out shadow-2xl ${
+                className={`absolute w-[74vw] max-w-[295px] sm:w-[325px] sm:max-w-none lg:w-[355px] h-[380px] sm:h-[430px] lg:h-[465px] rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 ease-out shadow-2xl bg-[#0D1017] ${
                   isActive
-                    ? 'border border-[#F5C576]/75 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.92)]'
+                    ? 'border border-[#F5C576]/80 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.92)]'
                     : 'border border-white/10'
                 }`}
               >
                 <img
                   src={moment.image}
                   alt={moment.title}
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: moment.objectPosition || '50% 25%' }}
+                  className={`w-full h-full ${
+                    moment.id === 'river-ghat-boats' ? 'object-contain bg-[#0B0D12]' : 'object-cover'
+                  }`}
+                  style={{ objectPosition: moment.objectPosition || '50% 22%' }}
                   draggable={false}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07080B]/92 via-[#07080B]/20 to-transparent" />
@@ -195,11 +197,11 @@ export const TravelDiary: React.FC = () => {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="aspect-[16/10] w-full overflow-hidden">
+            <div className="max-h-[65svh] w-full overflow-hidden bg-[#090B0F] flex items-center justify-center">
               <img
                 src={selectedMoment.image}
                 alt={selectedMoment.title}
-                className="w-full h-full object-cover"
+                className="w-full max-h-[65svh] object-contain"
               />
             </div>
 

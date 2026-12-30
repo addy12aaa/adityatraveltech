@@ -60,11 +60,11 @@ export const SITE_CONFIG = {
   email: 'pathakumashankar41@gmail.com',
   phone: '+91 98765 43210',
   whatsappNumber: '919876543210',
-  instagramHandle: 'adityatraveltech',
-  instagramUrl: 'https://instagram.com/adityatraveltech',
+  instagramHandle: 'aditya.traveltech',
+  instagramUrl: 'https://instagram.com/aditya.traveltech',
   whatsappPrefill:
     'Hi Aditya! I saw your portfolio (adityatraveltech.vercel.app) and would love to discuss a project or barter collaboration.',
-  portraitImage: '/images/real/darjeeling-view.jpg',
+  portraitImage: '/images/real/hero-chai.jpg',
 };
 
 export const DIARY_MOMENTS: DiaryMoment[] = [

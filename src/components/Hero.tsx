@@ -14,7 +14,7 @@ const MARQUEE_ITEMS = [
   'Freelance Websites & Apps',
   'Restaurant POS & Billing',
   'Google Play Publisher',
-  '@adityatraveltech',
+  '@aditya.traveltech',
   'Budge Budge Alert',
 ];
 
@@ -119,7 +119,7 @@ export const Hero: React.FC<HeroProps> = ({ onInviteWorkExchange }) => {
               <div className="relative rounded-2xl overflow-hidden aspect-[3/4] bg-[#10131A]">
                 <img
                   src={SITE_CONFIG.portraitImage}
-                  alt="Aditya Pathak in Darjeeling, West Bengal"
+                  alt="Aditya Pathak enjoying chai overlooking misty mountains"
                   className="w-full h-full object-cover object-[50%_18%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07080B]/88 via-transparent to-transparent" />

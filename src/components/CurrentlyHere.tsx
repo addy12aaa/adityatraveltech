@@ -18,20 +18,20 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="glass-bento rounded-3xl p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Real Traveller Photo Bento */}
+            {/* Kolkata + Creator Camera Photo Bento */}
             <div className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4">
               <div className="col-span-7 rounded-2xl overflow-hidden aspect-[4/3] border border-white/10">
                 <img
-                  src="/images/real/river-ghat-boats.jpg"
-                  alt="Boats along river ghats on the road across India"
+                  src="/images/kolkata-howrah.jpg"
+                  alt="Howrah Bridge and Hooghly River ferry in Kolkata"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="col-span-5 rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-auto border border-white/10">
+              <div className="col-span-5 rounded-2xl overflow-hidden aspect-[3/4] sm:aspect-auto border border-white/10">
                 <img
-                  src="/images/real/waterfall-trail.jpg"
-                  alt="Aditya Pathak at Himalayan waterfall"
-                  className="w-full h-full object-cover object-[50%_40%] hover:scale-105 transition-transform duration-500"
+                  src="/images/real/aditya-camera.jpg"
+                  alt="Aditya Pathak capturing real visuals with Nikon DSLR"
+                  className="w-full h-full object-cover object-[50%_18%] hover:scale-105 transition-transform duration-500"
                 />
               </div>
             </div>
