@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteData';
 
 export const Footer: React.FC = () => {
@@ -146,6 +146,15 @@ export const Footer: React.FC = () => {
               >
                 <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
                 <span>WhatsApp</span>
+              </a>
+              <a
+                href={SITE_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.12] text-xs font-medium text-white hover:border-pink-400/60 transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5 text-pink-400" />
+                <span>Instagram</span>
               </a>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}

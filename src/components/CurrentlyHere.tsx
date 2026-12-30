@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Compass, Handshake, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, Compass, Handshake, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteData';
 
 interface CurrentlyHereProps {
@@ -18,20 +18,20 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="glass-bento rounded-3xl p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Kolkata Photo Bento */}
+            {/* Left Real Traveller Photo Bento */}
             <div className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4">
-              <div className="col-span-8 rounded-2xl overflow-hidden aspect-[4/3] border border-white/10">
+              <div className="col-span-7 rounded-2xl overflow-hidden aspect-[4/3] border border-white/10">
                 <img
-                  src="/images/kolkata-howrah.jpg"
-                  alt="Howrah Bridge and Hooghly River ferry in Kolkata"
+                  src="/images/real/river-ghat-boats.jpg"
+                  alt="Boats along river ghats on the road across India"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="col-span-4 rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-auto border border-white/10">
+              <div className="col-span-5 rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-auto border border-white/10">
                 <img
-                  src="/images/kolkata-victoria.jpg"
-                  alt="Victoria Memorial Kolkata"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  src="/images/real/waterfall-trail.jpg"
+                  alt="Aditya Pathak at Himalayan waterfall"
+                  className="w-full h-full object-cover object-[50%_40%] hover:scale-105 transition-transform duration-500"
                 />
               </div>
             </div>
@@ -80,6 +80,16 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
                 >
                   <MessageCircle className="w-4 h-4 text-emerald-400" />
                   <span>WhatsApp</span>
+                </a>
+
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full bg-white/[0.05] border border-white/[0.12] text-zinc-100 text-sm font-medium hover:border-pink-400/60 transition-colors"
+                >
+                  <Instagram className="w-4 h-4 text-pink-400" />
+                  <span>Instagram</span>
                 </a>
 
                 <button

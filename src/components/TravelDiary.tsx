@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Mountain, X } from 'lucide-react';
-import { DIARY_MOMENTS, DiaryMoment } from '../data/siteData';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Instagram, MapPin, Mountain, X } from 'lucide-react';
+import { DIARY_MOMENTS, DiaryMoment, SITE_CONFIG } from '../data/siteData';
 
 export const TravelDiary: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(1);
@@ -62,7 +62,16 @@ export const TravelDiary: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 self-start md:self-auto">
+          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+            <a
+              href={SITE_CONFIG.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.12] text-xs font-medium text-zinc-200 hover:border-pink-400/60 hover:text-white transition-all"
+            >
+              <Instagram className="w-4 h-4 text-pink-400" />
+              <span>@{SITE_CONFIG.instagramHandle}</span>
+            </a>
             <button
               type="button"
               onClick={goPrev}
@@ -120,6 +129,7 @@ export const TravelDiary: React.FC = () => {
                   src={moment.image}
                   alt={moment.title}
                   className="w-full h-full object-cover"
+                  style={{ objectPosition: moment.objectPosition || '50% 25%' }}
                   draggable={false}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07080B]/92 via-[#07080B]/20 to-transparent" />

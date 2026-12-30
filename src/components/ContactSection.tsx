@@ -4,6 +4,7 @@ import {
   Briefcase,
   CheckCircle2,
   Handshake,
+  Instagram,
   Laptop,
   MessageCircle,
   MessageSquare,
@@ -96,9 +97,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               Have something{' '}
               <span className="font-editorial italic font-normal text-gold-gradient">in mind?</span>
             </h2>
-            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-8 max-w-md">
-              Tell me about your website, app, restaurant POS, property, or campaign idea. Direct response on WhatsApp or Email.
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-6 max-w-md">
+              Tell me about your website, app, restaurant POS, property, or barter idea. Direct response on WhatsApp, Instagram, or Email.
             </p>
+            <a
+              href={SITE_CONFIG.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.12] text-xs font-medium text-zinc-200 hover:border-pink-400/60 hover:text-white transition-colors mb-7"
+            >
+              <Instagram className="w-4 h-4 text-pink-400" />
+              <span>DM on Instagram @{SITE_CONFIG.instagramHandle}</span>
+            </a>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {ENQUIRY_CARDS.map((card) => {

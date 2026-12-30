@@ -43,12 +43,12 @@ export const WorkExchange: React.FC<WorkExchangeProps> = ({ onInviteWorkExchange
               <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.05] text-white mb-4">
                 Hosting travellers?{' '}
                 <span className="font-editorial italic font-normal text-gold-gradient">
-                  Let&apos;s trade skills.
+                  Let&apos;s barter &amp; trade skills.
                 </span>
               </h2>
 
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed mb-8 max-w-lg">
-                I offer digital skills — website builds, social media support, marketing creatives, Google Business optimization, or POS setups — in exchange for a mutually agreed stay experience.
+                As a real traveller &amp; freelancer, I partner with hostels, homestays, cafes, and retreats — trading websites, reels, DSLR photography, Google Maps setup, or POS billing for a mutually agreed stay experience.
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
@@ -73,11 +73,11 @@ export const WorkExchange: React.FC<WorkExchangeProps> = ({ onInviteWorkExchange
               </div>
             </div>
 
-            <div className="lg:col-span-5 relative min-h-[260px] h-full">
+            <div className="lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] h-full">
               <img
-                src="/images/work-exchange-bg.jpg"
-                alt="Himalayan wooden cabin veranda at sunrise"
-                className="w-full h-full object-cover"
+                src="/images/real/aditya-camera.jpg"
+                alt="Aditya Pathak shooting real content with Nikon DSLR"
+                className="w-full h-full object-cover object-[50%_20%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0B0D12]/80 via-transparent to-transparent" />
             </div>
