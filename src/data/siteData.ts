@@ -3,17 +3,22 @@ export interface DiaryMoment {
   title: string;
   subtitle: string;
   location: string;
-  date: string;
   image: string;
   caption: string;
-  camera?: string;
+}
+
+export interface ProjectLink {
+  label: string;
+  url: string;
+  kind: 'live' | 'playstore' | 'github' | 'admin';
 }
 
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'Websites & Landing Pages' | 'Marketing & Ads' | 'Creative & Design' | 'CRM & Tools';
+  category: 'Websites & Platforms' | 'Mobile Apps' | 'POS & Systems';
   badge: string;
+  ecosystem?: string;
   summary: string;
   description: string;
   challenge: string;
@@ -22,23 +27,11 @@ export interface ProjectItem {
   deliverables: string[];
   techStack: string[];
   image: string;
-  liveUrl?: string;
+  links: ProjectLink[];
   year: string;
-  client: string;
+  developer: string;
   featured?: boolean;
-}
-
-export interface JourneyStory {
-  id: string;
-  title: string;
-  location: string;
-  date: string;
-  readTime: string;
-  tag: string;
-  image: string;
-  excerpt: string;
-  paragraphs: string[];
-  highlights: string[];
+  posFeatures?: string[];
 }
 
 export interface ServiceItem {
@@ -59,14 +52,15 @@ export const SITE_CONFIG = {
   statusText: 'Open to projects & work exchange',
   heroHeading: "I'm a Traveller, Creator & Digital Problem Solver.",
   heroSubtitle:
-    'I build digital experiences, help businesses grow online, and explore the world through meaningful collaborations.',
+    'I build real-world websites, Android apps, hyperlocal delivery platforms, and restaurant POS billing systems — while exploring India through meaningful collaborations.',
   currentCity: 'KOLKATA',
   currentLocationDetail: 'Kolkata, West Bengal · India',
   openFor: 'Projects & work exchange',
   email: 'pathakumashankar41@gmail.com',
   phone: '+91 98765 43210',
   whatsappNumber: '919876543210',
-  whatsappPrefill: "Hi Aditya! I saw your portfolio and would love to discuss a project / collaboration.",
+  whatsappPrefill:
+    'Hi Aditya! I saw your live projects on adityatraveltech.vercel.app and would love to discuss a project.',
   portraitImage: '/images/hero-portrait.jpg',
 };
 
@@ -75,198 +69,318 @@ export const DIARY_MOMENTS: DiaryMoment[] = [
     id: 'himalayan-ridge-dawn',
     title: 'First Light Above the Valley',
     subtitle: 'SUNRISE RIDGES',
-    location: 'Sandakphu Trail, Eastern Himalayas',
-    date: 'November 2026',
+    location: 'Eastern Himalayas',
     image: '/images/journal-bg.jpg',
-    caption:
-      'Golden light slowly warming layered Himalayan ridges and distant stone arches while prayer flags fluttered overhead.',
-    camera: 'Sony Alpha · 35mm',
+    caption: 'Golden light warming layered mountain ridges while travelling with a backpack and laptop.',
   },
   {
     id: 'work-with-view',
     title: 'Work With a View',
     subtitle: 'HOMESTAY MORNINGS',
-    location: 'Darjeeling Hills, West Bengal',
-    date: 'October 2026',
+    location: 'Mountain Stays',
     image: '/images/diary-work-view.jpg',
-    caption:
-      'Shipping a client landing page from a cedar balcony with valley clouds rolling right beneath my coffee mug.',
-    camera: 'Shot on mobile · Edited in Lightroom',
+    caption: 'Building apps and client websites from quiet balcony desks overlooking misty valleys.',
   },
   {
-    id: 'misty-river-dusk',
+    id: 'hooghly-crossing',
     title: 'Hooghly Golden Hour',
-    subtitle: 'RIVER CROSSINGS',
-    location: 'Howrah, Kolkata',
-    date: 'December 2026',
+    subtitle: 'KOLKATA RIVER',
+    location: 'Howrah Bridge, Kolkata',
     image: '/images/kolkata-howrah.jpg',
-    caption:
-      'The gentle rhythm of evening ferries gliding beneath steel arches as the city lights began to flicker on.',
-    camera: 'Sony Alpha · 50mm',
+    caption: 'Ferry crossings under the iconic steel cantilever arches of Howrah Bridge.',
   },
   {
-    id: 'pine-forest-trail',
+    id: 'forest-trail',
     title: 'Cedar & Silence',
     subtitle: 'FOREST WALKS',
-    location: 'Meghalaya Highlands',
-    date: 'September 2026',
+    location: 'Pine Highlands',
     image: '/images/diary-forest.jpg',
-    caption:
-      'Early morning sunbeams cutting through damp moss and tall pines on a quiet detour between remote stays.',
-    camera: '35mm · f/2.8',
+    caption: 'Early morning sunbeams filtering through mossy cedar and pine trails.',
   },
   {
     id: 'mountain-railway',
-    title: 'Chasing the Toy Train',
-    subtitle: 'MOUNTAIN RAILWAYS',
-    location: 'Ghum Loop, Eastern Himalayas',
-    date: 'August 2026',
+    title: 'Mountain Railways',
+    subtitle: 'ON THE TRACKS',
+    location: 'Hill Country',
     image: '/images/hero-train.jpg',
-    caption:
-      'Steam curling into the mist as the heritage locomotive curved across the stone viaduct surrounded by tea gardens.',
-    camera: 'Sony Alpha · 24mm',
+    caption: 'Classic mountain railway lines winding past misty valleys and lush tea slopes.',
   },
   {
-    id: 'heritage-reflection',
+    id: 'victoria-reflection',
     title: 'Marble & Still Water',
     subtitle: 'KOLKATA HERITAGE',
     location: 'Victoria Memorial, Kolkata',
-    date: 'December 2026',
     image: '/images/kolkata-victoria.jpg',
-    caption:
-      'A calm morning walk past the white marble dome mirroring itself in the gardens before the city rush.',
-    camera: 'Sony Alpha · 28mm',
+    caption: 'Morning walks beside Victoria Memorial and its calm garden reflections.',
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'kolkata-scooty-bike-training',
-    title: 'Kolkata Scooty & Bike Training',
-    category: 'Websites & Landing Pages',
+    id: 'freshrush-website',
+    title: 'FreshRush — Hyperlocal Delivery Website',
+    category: 'Websites & Platforms',
     badge: 'Live Website',
+    ecosystem: 'FreshRush Ecosystem',
     summary:
-      'High-converting local business website with WhatsApp enquiry flow, batch schedules, and local SEO setup for a driving school in Kolkata.',
+      'Live hyperlocal delivery storefront serving food, groceries, veggies, fish, chicken & bakery in 18–20 minutes across Howrah (PIN 711310).',
     description:
-      'Built a fast, mobile-first website and local marketing funnel for a trusted two-wheeler training academy in Kolkata so students can check courses, timings, and book trial sessions directly on WhatsApp.',
+      'Built the complete customer-facing web platform for FreshRush (freshrush.in), connecting local kitchens and verified neighbourhood shops with fast doorstep ordering, category browsing, live dispatch status, order alerts, and integrated POS billing.',
     challenge:
-      'The academy relied entirely on word-of-mouth and missed dozens of daily student enquiries due to slow replies and no clear online pricing or course structure.',
+      'Local grocery stores and kitchens in Howrah lacked a unified, fast-loading digital storefront capable of competing with large delivery apps without losing control over pricing and margins.',
     solution:
-      'Designed a clean conversion-focused website with course comparisons, transparent fee cards, student testimonials, Google Business Profile optimization, and one-tap WhatsApp booking.',
-    impact: ['3.2x more monthly student enquiries', 'Under 1.2s mobile load time', 'Top 3 local map pack ranking'],
-    deliverables: ['Responsive Website', 'WhatsApp Lead Funnel', 'Google Business Setup', 'Basic On-Page SEO'],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Netlify'],
-    image: '/images/kolkata-howrah.jpg',
-    liveUrl: 'https://adityatraveltech.lovable.app/',
+      'Developed a high-speed dark-themed web storefront supporting multi-category search (Food, Grocery, Veggies, Fish, Chicken, Bakery), PIN-code delivery checks, sponsored partner banners, instant cart flow, and real-time backend sync.',
+    impact: [
+      'Live at freshrush.in (18–20 min local delivery)',
+      '6 product categories & verified local partner stores',
+      'Connected directly to Admin, Rider & POS backend',
+    ],
+    deliverables: [
+      'Customer Web Storefront',
+      'Category & Search Engine',
+      'PIN-based Delivery Check',
+      'Order Alert & Dispatch Sync',
+      'Partner Banner System',
+    ],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js / Backend API'],
+    image: '/images/projects/freshrush-website.jpg',
+    links: [
+      { label: 'Visit freshrush.in', url: 'https://freshrush.in', kind: 'live' },
+      { label: 'Admin Web Panel', url: 'https://fresh-run-admin-gold.vercel.app', kind: 'admin' },
+    ],
     year: '2026',
-    client: 'Kolkata Scooty Bike Training',
+    developer: 'Aditya Pathak Apps',
     featured: true,
   },
   {
-    id: 'aditya-travel-tech',
-    title: 'Aditya Travel Tech Portfolio',
-    category: 'Websites & Landing Pages',
-    badge: 'Live Website',
+    id: 'freshrush-customer-app',
+    title: 'FreshRush — Customer Android App',
+    category: 'Mobile Apps',
+    badge: 'Play Store · 50+ Installs',
+    ecosystem: 'FreshRush Ecosystem',
     summary:
-      'Editorial travel-inspired personal portfolio combining project case studies, interactive travel diary, services showcase, and work exchange enquiries.',
+      'Published Google Play Store app for fast 20-minute ordering of meals, groceries, fresh cuts, veggies, and bakery items with live tracking.',
     description:
-      'Crafted a signature digital home that blends moody Himalayan aesthetics with warm cream editorial sections, interactive modals, and frictionless client enquiry routing.',
+      'Designed, built, and published the FreshRush Customer App on Google Play under Aditya Pathak Apps. Customers browse nearby verified shops (like Bauria Green Kitchen), place orders in seconds, and track deliveries live on an integrated map.',
     challenge:
-      'Most freelancer portfolios look generic and fail to communicate personality alongside technical and marketing capabilities.',
+      'Mobile shoppers needed a lightweight, reliable Android app with smooth location selection, clear delivery ETAs, and live order tracking even on average mobile networks.',
     solution:
-      'Paired deep forest-green editorial design with storytelling modules—interactive travel moments carousel, live location postcard, service enquiry pre-selection, and direct WhatsApp integration.',
-    impact: ['Unified brand identity across web & social', 'Direct work-exchange inbound requests', 'Interactive 3D diary carousel'],
-    deliverables: ['UI/UX Design', 'Interactive Frontend', 'Story Carousel', 'Enquiry System'],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    image: '/images/hero-train.jpg',
-    liveUrl: 'https://adityatraveltech.lovable.app/',
+      'Built a fast React Native Android app connected to the FreshRush backend with instant menu loading, live map tracking, location picker, category filters, and push-ready order status updates.',
+    impact: [
+      'Published on Google Play Store (50+ Downloads)',
+      'Real-time delivery map & partner store listings',
+      'Seamless sync with FreshRush Web & Admin apps',
+    ],
+    deliverables: [
+      'Android Customer App',
+      'Live Map Order Tracking',
+      'Multi-Shop Store Pages',
+      'Google Play Release & Listing',
+    ],
+    techStack: ['React Native', 'TypeScript', 'Maps Integration', 'REST API'],
+    image: '/images/projects/freshrush-app.jpg',
+    links: [
+      {
+        label: 'Google Play Store',
+        url: 'https://play.google.com/store/apps/details?id=com.freshrush.customer',
+        kind: 'playstore',
+      },
+      { label: 'Source Code', url: 'https://github.com/addy12aaa/FreshRun', kind: 'github' },
+    ],
     year: '2026',
-    client: 'Personal Brand',
+    developer: 'Aditya Pathak Apps',
     featured: true,
   },
   {
-    id: 'himalayan-stay-booking-funnel',
-    title: 'Cloudmist Homestay & Meta Ads',
-    category: 'Marketing & Ads',
-    badge: 'Campaign & Web',
+    id: 'freshrush-admin-app',
+    title: 'FreshRush Admin — Store App & Web Panel',
+    category: 'Mobile Apps',
+    badge: 'Play Store + Web Admin',
+    ecosystem: 'FreshRush Ecosystem',
     summary:
-      'Direct-booking landing page paired with targeted Facebook & Instagram ad creatives for a boutique mountain homestay.',
+      'Merchant & platform control app (Google Play + Next.js web panel) for live orders, store online/offline status, products, and payouts.',
     description:
-      'Helped a hillside stay reduce OTA commission dependency by pairing a scenic landing page with high-trust video reels and hyper-targeted weekend traveller Meta campaigns.',
+      'Complete operations toolkit for FreshRush partner stores and admins. Includes both a published Android Admin App on Google Play and a live Next.js Admin Web Panel to accept/reject orders, manage product listings and images, toggle shop availability, and track daily payouts.',
     challenge:
-      'Over 80% of bookings came through aggregator apps charging heavy commissions, with weak weekday occupancy.',
+      'Shop owners needed a dead-simple mobile control panel to manage incoming orders on the counter without relying on desktop computers.',
     solution:
-      'Produced scenic reel scripts, poster creatives, and a direct-booking enquiry page backed by geo-targeted Meta ads focused on Kolkata and Siliguri weekend travellers.',
-    impact: ['42% lift in direct WhatsApp bookings', 'Lower cost per qualified enquiry', 'Consistent Instagram visual identity'],
-    deliverables: ['Landing Page', 'Meta Ads Setup', 'Ad Creatives', 'Reel Storyboards'],
-    techStack: ['Meta Ads Manager', 'React', 'Canva', 'AI Video Workflows'],
-    image: '/images/diary-work-view.jpg',
+      'Shipped both a dedicated Play Store Admin App (com.freshrunadmin) and a responsive Next.js web dashboard featuring instant order alerts, one-tap Online/Offline switch, quick product creation, and payout balance tracking.',
+    impact: [
+      'Live on Google Play Store (com.freshrunadmin)',
+      'Paired with Next.js Admin Web Panel on Vercel',
+      'Real-time order acceptance, menu & payout control',
+    ],
+    deliverables: [
+      'Android Admin App (Play Store)',
+      'Next.js Admin Web Panel',
+      'Product & Photo Manager',
+      'Order Alert & Payout Tracker',
+    ],
+    techStack: ['React Native', 'Next.js', 'TypeScript', 'Vercel'],
+    image: '/images/projects/freshrush-admin.jpg',
+    links: [
+      {
+        label: 'Play Store App',
+        url: 'https://play.google.com/store/apps/details?id=com.freshrunadmin',
+        kind: 'playstore',
+      },
+      { label: 'Admin Web Panel', url: 'https://fresh-run-admin-gold.vercel.app', kind: 'admin' },
+      { label: 'GitHub', url: 'https://github.com/addy12aaa/FreshRunAdminApp', kind: 'github' },
+    ],
     year: '2026',
-    client: 'Hospitality Client (Demo Case)',
+    developer: 'Aditya Pathak Apps',
     featured: true,
   },
   {
-    id: 'leadflow-mini-crm',
-    title: 'LeadFlow Local Business CRM',
-    category: 'CRM & Tools',
-    badge: 'Web App',
+    id: 'freshrush-delivery-app',
+    title: 'FreshRush Delivery — Rider Partner App',
+    category: 'Mobile Apps',
+    badge: 'Rider Dispatch App',
+    ecosystem: 'FreshRush Ecosystem',
     summary:
-      'Clean internal admin dashboard to track incoming leads, follow-up dates, WhatsApp status, and monthly conversions.',
+      'Dedicated Android delivery partner app powering pickup alerts, route navigation, live dispatch status, and order completion for FreshRush riders.',
     description:
-      'Created a lightweight CRM and enquiry tracker built specifically for small service businesses and coaching centers that find enterprise tools overly complex.',
+      'Engineered the delivery partner mobile app completing the 4-part FreshRush ecosystem (Website + Customer App + Admin App + Rider App). Riders receive pickup assignments, navigate from verified stores to customers, and update live delivery milestones in real time.',
     challenge:
-      'Teams were losing track of leads scattered across spreadsheets, sticky notes, and personal WhatsApp chats.',
+      'Coordinating 18–20 minute hyperlocal deliveries requires clear pickup/drop instructions, fast status updates, and reliable backend synchronization with both stores and customers.',
     solution:
-      'Built a fast responsive dashboard with stage filters, quick follow-up notes, role-based login, and real-time database sync.',
-    impact: ['Zero missed follow-up enquiries', 'Instant status visibility for owners', 'Mobile-friendly daily check-ins'],
-    deliverables: ['Admin Dashboard', 'Database Schema', 'Auth & Access Control', 'Deployment'],
-    techStack: ['React', 'Supabase', 'PostgreSQL', 'TypeScript'],
-    image: '/images/work-exchange-bg.jpg',
+      'Built a focused, distraction-free rider workflow with instant order notifications, pickup/drop checklist, delivery status toggles, and live backend integration.',
+    impact: [
+      'Completes end-to-end 4-app FreshRush platform',
+      'Real-time pickup & doorstep status updates',
+      'Open source mobile codebase on GitHub',
+    ],
+    deliverables: [
+      'Delivery Partner Mobile App',
+      'Pickup & Drop Flow',
+      'Live Status Synchronization',
+      'Backend Dispatch Integration',
+    ],
+    techStack: ['React Native', 'TypeScript', 'REST API', 'GitHub'],
+    image: '/images/projects/freshrush-website.jpg',
+    links: [
+      { label: 'GitHub Repo', url: 'https://github.com/addy12aaa/FreshRunDelivery', kind: 'github' },
+      { label: 'FreshRush Platform', url: 'https://freshrush.in', kind: 'live' },
+    ],
     year: '2026',
-    client: 'Internal Product',
-    featured: false,
+    developer: 'Aditya Pathak Apps',
+    featured: true,
   },
   {
-    id: 'heritage-cafe-brand-pack',
-    title: 'Bungalow Café Social & Print Pack',
-    category: 'Creative & Design',
-    badge: 'Brand & Social',
+    id: 'travoxa-app',
+    title: 'Travoxa: Your AI Trip Planner',
+    category: 'Mobile Apps',
+    badge: 'Play Store · 10+ Installs',
     summary:
-      'Print-ready menu cards, promotional posters, and a 30-day Instagram content system for an independent café.',
+      'Published AI-powered travel discovery and trip planning Android app featuring smart exploration, curated tours, and slow-travel crews.',
     description:
-      'Refreshed the café’s visual presence both inside the store and online with warm editorial typography, seasonal drink posters, and engaging short-form reels.',
+      'Built and published Travoxa on the Google Play Store under Aditya Pathak Apps. Designed for modern travellers who want to discover places effortlessly using AI, explore featured tours, and join curated slow-travel groups led by real hosts.',
     challenge:
-      'Inconsistent posting and outdated menus made it difficult to attract young travellers and remote workers.',
+      'Planning a trip across multiple tabs, blogs, and maps overwhelms travellers who simply want personalized inspiration and actionable itineraries in one clean app.',
     solution:
-      'Delivered a cohesive brand template kit, refreshed Google Business photos, and a structured content calendar built for quick weekly execution.',
-    impact: ['Consistent 4x/week social presence', 'Higher weekend walk-ins from Maps', 'Cohesive print & digital branding'],
-    deliverables: ['Menu Design', 'Poster Set', 'Content Calendar', 'GMB Optimization'],
-    techStack: ['Canva', 'AI Creative Tools', 'Google Business Profile'],
-    image: '/images/diary-forest.jpg',
+      'Created an intuitive travel mobile app combining AI-assisted exploration ("Discover. Plan. Go."), featured tour discovery, personalized home dashboard, and curated host-led travel crews.',
+    impact: [
+      'Live on Google Play Store (com.travoxa.app)',
+      '10+ early organic downloads & 3+ rated',
+      'AI-first trip discovery & slow-travel community UX',
+    ],
+    deliverables: [
+      'Android App (Play Store)',
+      'AI Exploration Workflow',
+      'Featured Tours Discovery',
+      'UI/UX & Play Store Graphics',
+    ],
+    techStack: ['React Native', 'TypeScript', 'AI Integration', 'Google Play'],
+    image: '/images/projects/travoxa-playstore.jpg',
+    links: [
+      {
+        label: 'Google Play Store',
+        url: 'https://play.google.com/store/apps/details?id=com.travoxa.app',
+        kind: 'playstore',
+      },
+    ],
     year: '2026',
-    client: 'Café Partner (Demo Case)',
-    featured: false,
+    developer: 'Aditya Pathak Apps',
+    featured: true,
   },
   {
-    id: 'banaras-ghat-guide',
-    title: 'Varanasi Heritage Walks Guide',
-    category: 'Websites & Landing Pages',
-    badge: 'Landing Page',
+    id: 'musafir-cafe-pos',
+    title: 'Musafir Cafe — Website & Restaurant POS Billing',
+    category: 'POS & Systems',
+    badge: 'Live Site + POS Billing',
     summary:
-      'Story-driven walking tour page highlighting dawn boat rides, temple routes, photography tips, and instant booking.',
+      'Editorial cafe website paired with a full restaurant POS & billing system — table orders, digital menu, itemized bills, kitchen flow & CRM.',
     description:
-      'Designed an atmospheric micro-site for guided morning heritage walks along the ghats, combining crisp storytelling with simple slot requests.',
+      'Designed and built both the public brand website for Musafir Cafe ("The Journey of Good Food" — musafircafe.vercel.app) AND an integrated restaurant-grade POS & billing application for day-to-day counter operations, digital menus, order management, and customer tracking.',
     challenge:
-      'Travellers struggled to compare morning walk routes and trusted meeting points from plain text messages.',
+      'Cafes and restaurants typically have to juggle a separate marketing website, a static menu PDF, and expensive third-party billing software that never syncs together.',
     solution:
-      'Built a serene visual itinerary with stop-by-stop timelines, FAQs, and mobile-friendly enquiry buttons.',
-    impact: ['Clearer itinerary communication', 'Faster booking confirmation', 'High mobile engagement'],
-    deliverables: ['Landing Page', 'Copywriting', 'Mobile UX', 'Analytics Setup'],
-    techStack: ['React', 'Tailwind CSS', 'Netlify'],
-    image: '/images/journal-bg.jpg',
+      'Delivered an all-in-one setup: a warm, mobile-first cafe website with menu, offers, gallery & directions, paired with a real React/TypeScript POS billing system built like a restaurant counter console for fast order punching, table/takeaway billing, itemized receipts, and CRM modules.',
+    impact: [
+      'Public cafe site live at musafircafe.vercel.app',
+      'Built-in Restaurant POS, Billing & Digital Menu',
+      'Clean CRM module for repeat guest management',
+    ],
+    deliverables: [
+      'Cafe Brand Website',
+      'Restaurant POS & Billing App',
+      'Digital Menu Management',
+      'Itemized Receipt / Invoice Flow',
+      'CRM & Customer Records',
+    ],
+    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vercel'],
+    image: '/images/projects/musafir-cafe.jpg',
+    links: [
+      { label: 'Visit Live Website', url: 'https://musafircafe.vercel.app', kind: 'live' },
+    ],
+    posFeatures: [
+      'Table & Takeaway Order Punching',
+      'Itemized Restaurant Billing & Totals',
+      'Digital Menu with Categories & Prices',
+      'Counter-ready Fast Touch Interface',
+      'Built-in CRM & Order History',
+      'Paired with Public Brand Website',
+    ],
     year: '2026',
-    client: 'Travel Collective (Demo Case)',
-    featured: false,
+    developer: 'Aditya Pathak',
+    featured: true,
+  },
+  {
+    id: 'budge-budge-college-alert',
+    title: 'Budge Budge College Alert Dashboard',
+    category: 'Websites & Platforms',
+    badge: 'Live Web App',
+    summary:
+      'Automated college notice monitor and alert dashboard helping students track official updates, exams, and announcements without missing deadlines.',
+    description:
+      'Built a live Next.js monitoring and alert dashboard for Budge Budge College notices. Deployed on Vercel for fast, always-on mobile access so important academic updates, circulars, and exam notices appear in one clean, distraction-free place.',
+    challenge:
+      'College notice boards and traditional university websites are often slow, cluttered, and hard to check daily on mobile phones — causing students to miss crucial deadlines.',
+    solution:
+      'Engineered a clean Next.js dashboard deployed on Vercel that monitors notices and surfaces updates clearly with fast mobile readability and structured alert organization.',
+    impact: [
+      'Live production app on Vercel',
+      'Fast Next.js mobile-first alert dashboard',
+      'Centralized notice monitoring with zero clutter',
+    ],
+    deliverables: [
+      'Notice Monitoring Dashboard',
+      'Alert Status UI',
+      'Mobile-First Web App',
+      'Vercel Production Deployment',
+    ],
+    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    image: '/images/kolkata-victoria.jpg',
+    links: [
+      {
+        label: 'Open Live Dashboard',
+        url: 'https://budge-budge-college-alert.vercel.app',
+        kind: 'live',
+      },
+    ],
+    year: '2026',
+    developer: 'Aditya Pathak',
+    featured: true,
   },
 ];
 
@@ -280,7 +394,7 @@ export const TOOLKIT_GROUPS = [
       'TypeScript, HTML and CSS',
       'Responsive Website Development',
       'Landing Page Development',
-      'Admin Dashboard Development',
+      'POS Billing & Admin Dashboards',
     ],
   },
   {
@@ -291,7 +405,7 @@ export const TOOLKIT_GROUPS = [
       'Supabase and PostgreSQL',
       'Firebase',
       'Git and GitHub',
-      'Netlify Deployment',
+      'Vercel & Netlify Deployment',
       'API Integration and Debugging',
     ],
   },
@@ -385,9 +499,9 @@ export const SERVICES: ServiceItem[] = [
   {
     number: '08',
     category: 'DEVELOPMENT',
-    title: 'CRM Tools and Admin Dashboards',
-    description: 'Simple internal tools to manage leads, bookings or content.',
-    features: ['Custom dashboard', 'Database setup', 'Login & access'],
+    title: 'Restaurant POS, Billing & Admin Dashboards',
+    description: 'Custom counter billing, digital menus, order management and CRM dashboards.',
+    features: ['POS & billing', 'Database setup', 'Login & access'],
     image: '/images/work-exchange-bg.jpg',
     icon: 'monitor',
   },
@@ -399,59 +513,6 @@ export const SERVICES: ServiceItem[] = [
     features: ['Content updates', 'Bug fixes', 'Monthly check-ins'],
     image: '/images/cta-road-bg.jpg',
     icon: 'globe',
-  },
-];
-
-export const JOURNEY_STORIES: JourneyStory[] = [
-  {
-    id: 'kolkata-ferry-notes',
-    title: 'Slow Mornings & Steel Bridges in Kolkata',
-    location: 'Kolkata, West Bengal',
-    date: 'December 2026',
-    readTime: '4 min read',
-    tag: 'CURRENT BASE',
-    image: '/images/kolkata-howrah.jpg',
-    excerpt:
-      'Between client sprints, chai cups at wooden river jetties, and evening walks beside Victoria Memorial — how Kolkata became my favorite base to build from.',
-    paragraphs: [
-      'Every city teaches you a different pace of working. Kolkata runs on unhurried conversations, sudden afternoon monsoons, and kulhad chai that appears exactly when your brain needs a reset.',
-      'My days here usually begin early near the Hooghly River before the bridge hum grows loud. Watching ferries glide under Howrah’s steel ribs gives me the quiet focus I normally only find in the mountains.',
-      'Between morning shoots and client calls, I spent the past few weeks helping local businesses tighten their online presence—building fast landing pages, cleaning up Google Maps listings, and crafting ads that actually sound human.',
-    ],
-    highlights: ['Sunrise ferry ride at Howrah Jetty', 'Victoria Memorial morning loop', 'Local client collaborations'],
-  },
-  {
-    id: 'darjeeling-workation',
-    title: 'Building Websites Above the Clouds',
-    location: 'Darjeeling & Kurseong',
-    date: 'October 2026',
-    readTime: '5 min read',
-    tag: 'WORK EXCHANGE',
-    image: '/images/diary-work-view.jpg',
-    excerpt:
-      'A three-week skill trade in the Eastern Himalayas: refreshing a family homestay’s digital presence in exchange for mist-filled mornings and home-cooked thukpa.',
-    paragraphs: [
-      'Good Wi-Fi, a wooden balcony table, and a ridge full of tea gardens—that’s genuinely the best studio I have ever worked from.',
-      'In exchange for my stay, I rebuilt the homestay’s photo library, optimized their Google Business Profile, and designed a simple direct-booking flow so guests could reach the hosts on WhatsApp without paying commission.',
-      'Work exchange reminds me why I love combining travel with tech: when both sides genuinely value what they bring to the table, work stops feeling like a transaction.',
-    ],
-    highlights: ['3-week homestay collaboration', 'Direct booking & GMB overhaul', 'Toy train loop photography'],
-  },
-  {
-    id: 'varanasi-dawn-diary',
-    title: 'First Light Across the Ghats of Varanasi',
-    location: 'Varanasi, Uttar Pradesh',
-    date: 'November 2026',
-    readTime: '4 min read',
-    tag: 'TRAVEL DIARY',
-    image: '/images/journal-bg.jpg',
-    excerpt:
-      'Long before notifications wake up, the river is already glowing amber. Notes from a quiet sunrise boat ride and the stories waiting on every stone step.',
-    paragraphs: [
-      'I reached the ghats at 5:15 AM when the sky was still deep indigo and only temple bells carried across the water. Within twenty minutes, the horizon turned soft copper and every spire caught the glow.',
-      'Travelling with a laptop teaches you when to close the lid. Varanasi asked for full attention—slow walks through narrow lanes, observing light bounce off weathered walls, and talking with people whose families have worked by the river for generations.',
-    ],
-    highlights: ['5:15 AM boat departure', 'Golden hour street photography', 'Offline creative reset'],
   },
 ];
 

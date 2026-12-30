@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Mountain, X, Camera, Calendar } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Mountain, X } from 'lucide-react';
 import { DIARY_MOMENTS, DiaryMoment } from '../data/siteData';
 
 export const TravelDiary: React.FC = () => {
@@ -225,16 +225,6 @@ export const TravelDiary: React.FC = () => {
                   <MapPin className="w-3.5 h-3.5 text-[#D2B47C]" />
                   {selectedMoment.location}
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#D2B47C]" />
-                  {selectedMoment.date}
-                </span>
-                {selectedMoment.camera && (
-                  <span className="inline-flex items-center gap-1.5">
-                    <Camera className="w-3.5 h-3.5 text-[#D2B47C]" />
-                    {selectedMoment.camera}
-                  </span>
-                )}
               </div>
             </div>
           </div>
