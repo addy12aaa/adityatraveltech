@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#071510] text-[#F3EFE6]">
       {/* Winding mountain road CTA banner */}
-      <div className="relative py-24 sm:py-32 overflow-hidden">
+      <div className="relative py-20 sm:py-28 lg:py-32 overflow-x-clip">
         <img
           src="/images/cta-road-bg.jpg"
           alt="Winding mountain road through misty pine forest"

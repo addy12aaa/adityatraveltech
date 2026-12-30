@@ -214,7 +214,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       <select
                         value={enquiryType}
                         onChange={(e) => setEnquiryType(e.target.value as EnquiryType)}
-                        className="w-full rounded-lg bg-[#091913] border border-white/15 px-3.5 py-2.5 text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D2B47C] transition-colors"
                       >
                         <option value="Freelance project">Freelance project</option>
                         <option value="Work Exchange">Work Exchange</option>
@@ -230,7 +230,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       <select
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className="w-full rounded-lg bg-[#091913] border border-white/15 px-3.5 py-2.5 text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D2B47C] transition-colors"
                       >
                         <option value="">—</option>
                         {SERVICES.map((s) => (
@@ -253,7 +253,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your full name"
-                        className="w-full rounded-lg bg-[#091913] border border-white/15 px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
                       />
                     </div>
 
@@ -267,7 +267,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full rounded-lg bg-[#091913] border border-white/15 px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
                       />
                     </div>
                   </div>
@@ -282,7 +282,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Your contact number"
-                        className="w-full rounded-lg bg-[#091913] border border-white/15 px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
                       />
                     </div>
 
@@ -295,7 +295,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Your company or brand"
-                        className="w-full rounded-lg bg-[#091913] border border-white/15 px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
+                        className="w-full min-h-[46px] rounded-xl bg-[#091913] border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors"
                       />
                     </div>
                   </div>
@@ -310,7 +310,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell me about your requirement, idea or project..."
-                      className="w-full rounded-lg bg-[#091913] border border-white/15 px-3.5 py-2.5 text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors resize-none"
+                      className="w-full rounded-xl bg-[#091913] border border-white/15 px-3.5 py-3 text-base sm:text-sm text-[#F3EFE6] placeholder:text-[#6E7E75] focus:outline-none focus:border-[#D2B47C] transition-colors resize-none"
                     />
                   </div>
 

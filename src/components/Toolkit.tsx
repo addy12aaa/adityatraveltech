@@ -46,7 +46,7 @@ const ITEM_ICONS: Record<string, React.ComponentType<{ className?: string }>> = 
 
 export const Toolkit: React.FC = () => {
   return (
-    <section id="toolkit" className="relative py-24 sm:py-32 bg-[#0A1B15] overflow-hidden">
+    <section id="toolkit" className="relative py-20 sm:py-28 lg:py-32 bg-[#0A1B15] overflow-x-clip">
       {/* Background atmospheric mountain texture */}
       <img
         src="/images/diary-bg.jpg"

@@ -1,14 +1,29 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Mountain, X } from 'lucide-react';
 import { DIARY_MOMENTS, DiaryMoment } from '../data/siteData';
 
 export const TravelDiary: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(1);
   const [selectedMoment, setSelectedMoment] = useState<DiaryMoment | null>(null);
+  const [stepPx, setStepPx] = useState(280);
+  const touchStartX = useRef<number | null>(null);
 
   const count = DIARY_MOMENTS.length;
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + count) % count);
   const goNext = () => setActiveIndex((prev) => (prev + 1) % count);
+
+  useEffect(() => {
+    const updateStep = () => {
+      const w = window.innerWidth;
+      if (w < 480) setStepPx(110);
+      else if (w < 768) setStepPx(175);
+      else if (w < 1024) setStepPx(235);
+      else setStepPx(295);
+    };
+    updateStep();
+    window.addEventListener('resize', updateStep);
+    return () => window.removeEventListener('resize', updateStep);
+  }, []);
 
   const getOffset = (index: number) => {
     let diff = index - activeIndex;
@@ -17,17 +32,29 @@ export const TravelDiary: React.FC = () => {
     return diff;
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (dx > 40) goPrev();
+    else if (dx < -40) goNext();
+    touchStartX.current = null;
+  };
+
   return (
-    <section id="diary" className="relative py-24 sm:py-32 overflow-hidden bg-[#0B1D17]">
+    <section id="diary" className="relative py-20 sm:py-28 lg:py-32 overflow-x-clip bg-[#0B1D17]">
       {/* Background image */}
       <img
         src="/images/diary-bg.jpg"
         alt="Misty pine mountains"
-        className="absolute inset-0 w-full h-full object-cover opacity-55"
+        className="absolute inset-0 w-full h-full object-cover opacity-52"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#0B1D17] via-[#0E241D]/65 to-[#0B1D17]" />
 
-      {/* Decorative route curve + small bus icon on right */}
+      {/* Decorative route curve */}
       <svg
         viewBox="0 0 600 180"
         fill="none"
@@ -41,13 +68,12 @@ export const TravelDiary: React.FC = () => {
         />
         <circle cx="20" cy="140" r="4" fill="#D2B47C" />
         <circle cx="570" cy="20" r="4" fill="#D2B47C" />
-        {/* Tiny mountains */}
         <path d="M405 32 L430 6 L450 28 L472 2 L498 30 L520 12 L542 32" stroke="#E5CFA0" strokeWidth="1" opacity="0.55" />
       </svg>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         {/* Heading */}
-        <div className="max-w-xl mb-16">
+        <div className="max-w-xl mb-12 sm:mb-16">
           <div className="flex items-center gap-3 mb-4">
             <span className="h-px w-8 bg-[#D2B47C]/60" />
             <span className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#D2B47C]">
@@ -62,29 +88,32 @@ export const TravelDiary: React.FC = () => {
             <span className="italic text-[#DFC28C] font-normal">Captured.</span>
           </h2>
 
-          {/* Hand-drawn gold arrow underline */}
-          <svg viewBox="0 0 210 18" fill="none" className="w-48 mt-2 mb-5">
+          <svg viewBox="0 0 210 18" fill="none" className="w-44 sm:w-48 mt-2 mb-5">
             <path d="M2 12 C 60 15, 130 12, 198 7" stroke="#D2B47C" strokeWidth="1.5" strokeLinecap="round" />
             <path d="M188 3 L200 7 L190 13" stroke="#D2B47C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
 
           <p className="text-sm sm:text-base text-[#CBD1C8] leading-relaxed max-w-md">
-            Frames picked up on the road — mountain railways, misty valleys and slow mornings.
+            Frames picked up on the road — mountain railways, misty valleys and slow mornings. Swipe or tap arrows to browse.
           </p>
         </div>
 
-        {/* 3D Fan / Coverflow Carousel */}
-        <div className="relative h-[360px] sm:h-[430px] flex items-center justify-center perspective-[1400px] mb-12">
+        {/* Touch-enabled 3D Fan / Coverflow Carousel */}
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative h-[290px] sm:h-[380px] lg:h-[420px] flex items-center justify-center perspective-[1400px] mb-10 sm:mb-12 touch-pan-y select-none overflow-x-clip"
+        >
           {DIARY_MOMENTS.map((moment, idx) => {
             const offset = getOffset(idx);
             const absOffset = Math.abs(offset);
             const isActive = offset === 0;
             const visible = absOffset <= 2;
 
-            const translateX = offset * (typeof window !== 'undefined' && window.innerWidth < 640 ? 150 : 285);
+            const translateX = offset * stepPx;
             const rotateY = offset * -14;
-            const scale = isActive ? 1 : absOffset === 1 ? 0.84 : 0.7;
-            const opacity = isActive ? 1 : absOffset === 1 ? 0.65 : absOffset === 2 ? 0.25 : 0;
+            const scale = isActive ? 1 : absOffset === 1 ? 0.82 : 0.68;
+            const opacity = isActive ? 1 : absOffset === 1 ? 0.55 : absOffset === 2 ? 0.2 : 0;
             const zIndex = 30 - absOffset * 10;
 
             return (
@@ -97,9 +126,9 @@ export const TravelDiary: React.FC = () => {
                   zIndex,
                   pointerEvents: visible ? 'auto' : 'none',
                 }}
-                className={`absolute w-[280px] sm:w-[460px] md:w-[540px] h-[300px] sm:h-[360px] rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 ease-out shadow-2xl ${
+                className={`absolute w-[84vw] max-w-[330px] sm:w-[440px] sm:max-w-none md:w-[520px] h-[255px] sm:h-[330px] md:h-[360px] rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 ease-out shadow-2xl ${
                   isActive
-                    ? 'border-2 border-[#D2B47C]/90 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)]'
+                    ? 'border-2 border-[#D2B47C]/90 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.88)]'
                     : 'border border-white/15'
                 }`}
               >
@@ -107,28 +136,28 @@ export const TravelDiary: React.FC = () => {
                   src={moment.image}
                   alt={moment.title}
                   className="w-full h-full object-cover"
+                  draggable={false}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#081511]/90 via-[#081511]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081511]/92 via-[#081511]/20 to-transparent" />
 
-                {/* Card overlay caption */}
                 <div
-                  className={`absolute bottom-0 left-0 right-0 p-5 sm:p-7 flex items-end justify-between gap-4 transition-opacity duration-300 ${
+                  className={`absolute bottom-0 left-0 right-0 p-4 sm:p-6 md:p-7 flex items-end justify-between gap-3 transition-opacity duration-300 ${
                     isActive ? 'opacity-100' : 'opacity-0'
                   }`}
                 >
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <Mountain className="w-4 h-4 text-[#DFC28C]" />
-                      <h3 className="font-editorial text-xl sm:text-2xl text-[#F5F1E8] font-medium">
+                      <Mountain className="w-4 h-4 text-[#DFC28C] shrink-0" />
+                      <h3 className="font-editorial text-lg sm:text-2xl text-[#F5F1E8] font-medium truncate">
                         {moment.title}
                       </h3>
                     </div>
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#D2B47C]/90 pl-6">
+                    <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#D2B47C]/90 pl-6 truncate">
                       {moment.subtitle}
                     </p>
                   </div>
 
-                  <span className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#D2B47C] text-[#0B1D17] flex items-center justify-center hover:bg-[#E5CFA0] transition-colors shadow-lg">
+                  <span className="shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#D2B47C] text-[#0B1D17] flex items-center justify-center hover:bg-[#E5CFA0] transition-colors shadow-lg">
                     <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                   </span>
                 </div>
@@ -138,15 +167,15 @@ export const TravelDiary: React.FC = () => {
         </div>
 
         {/* Carousel controls */}
-        <div className="flex flex-col items-center gap-8">
-          <div className="flex items-center gap-5">
+        <div className="flex flex-col items-center gap-7">
+          <div className="flex items-center gap-4 sm:gap-5">
             <button
               type="button"
               onClick={goPrev}
               aria-label="Previous moment"
-              className="w-10 h-10 rounded-full border border-[#F3EFE6]/25 bg-[#0D211B]/70 flex items-center justify-center text-[#F3EFE6] hover:border-[#D2B47C] hover:text-[#D2B47C] transition-colors"
+              className="w-11 h-11 rounded-full border border-[#F3EFE6]/25 bg-[#0D211B]/80 flex items-center justify-center text-[#F3EFE6] hover:border-[#D2B47C] hover:text-[#D2B47C] active:scale-95 transition-all"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-2">
@@ -156,8 +185,8 @@ export const TravelDiary: React.FC = () => {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`View moment ${m.title}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    idx === activeIndex ? 'w-7 bg-[#D2B47C]' : 'w-1.5 bg-[#F3EFE6]/30 hover:bg-[#F3EFE6]/60'
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === activeIndex ? 'w-8 bg-[#D2B47C]' : 'w-2 bg-[#F3EFE6]/30 hover:bg-[#F3EFE6]/60'
                   }`}
                 />
               ))}
@@ -167,15 +196,15 @@ export const TravelDiary: React.FC = () => {
               type="button"
               onClick={goNext}
               aria-label="Next moment"
-              className="w-10 h-10 rounded-full border border-[#F3EFE6]/25 bg-[#0D211B]/70 flex items-center justify-center text-[#F3EFE6] hover:border-[#D2B47C] hover:text-[#D2B47C] transition-colors"
+              className="w-11 h-11 rounded-full border border-[#F3EFE6]/25 bg-[#0D211B]/80 flex items-center justify-center text-[#F3EFE6] hover:border-[#D2B47C] hover:text-[#D2B47C] active:scale-95 transition-all"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
 
           <a
             href="#journeys"
-            className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full border border-[#F3EFE6]/25 bg-[#0E241D]/65 text-sm font-medium text-[#F3EFE6] hover:border-[#D2B47C] hover:text-[#DFC28C] transition-colors"
+            className="inline-flex items-center gap-2.5 min-h-[44px] px-7 py-3 rounded-full border border-[#F3EFE6]/25 bg-[#0E241D]/65 text-sm font-medium text-[#F3EFE6] hover:border-[#D2B47C] hover:text-[#DFC28C] transition-colors"
           >
             <span>View All Journeys</span>
             <ArrowRight className="w-4 h-4" />
@@ -186,18 +215,18 @@ export const TravelDiary: React.FC = () => {
       {/* Lightbox modal */}
       {selectedMoment && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fade-in"
+          className="fixed inset-0 z-50 bg-black/82 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fade-in"
           onClick={() => setSelectedMoment(null)}
         >
           <div
-            className="relative w-full max-w-3xl rounded-2xl overflow-hidden bg-[#0E241D] border border-[#D2B47C]/30 shadow-2xl"
+            className="relative w-full max-w-3xl max-h-[90svh] overflow-y-auto rounded-2xl bg-[#0E241D] border border-[#D2B47C]/35 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedMoment(null)}
               aria-label="Close modal"
-              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/55 border border-white/20 text-white flex items-center justify-center hover:bg-[#D2B47C] hover:text-[#0B1D17] transition-colors"
+              className="absolute top-3.5 right-3.5 z-10 w-10 h-10 rounded-full bg-black/65 border border-white/20 text-white flex items-center justify-center hover:bg-[#D2B47C] hover:text-[#0B1D17] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -210,7 +239,7 @@ export const TravelDiary: React.FC = () => {
               />
             </div>
 
-            <div className="p-6 sm:p-8">
+            <div className="p-5 sm:p-8">
               <p className="text-[11px] uppercase tracking-[0.22em] text-[#D2B47C] mb-2">
                 {selectedMoment.subtitle}
               </p>

@@ -12,7 +12,7 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
   )}`;
 
   return (
-    <section className="relative paper-texture text-[#0F261F] pt-24 sm:pt-32 pb-16 sm:pb-24 overflow-hidden">
+    <section className="relative paper-texture text-[#0F261F] pt-20 sm:pt-28 lg:pt-32 pb-14 sm:pb-24 overflow-x-clip">
       {/* Faint compass watermark on left */}
       <Compass
         className="pointer-events-none hidden lg:block absolute -left-24 top-20 w-[340px] h-[340px] text-[#0F261F]/[0.045]"
@@ -28,7 +28,7 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
               <div className="polaroid-tape absolute -top-3.5 left-1/2 -translate-x-1/2 w-24 h-7 z-20 rotate-[1deg]" />
 
               {/* Main tilted polaroid: Howrah Bridge */}
-              <div className="relative bg-white p-3 sm:p-4 pb-8 sm:pb-10 rounded-sm shadow-[0_22px_50px_-15px_rgba(11,29,23,0.28)] -rotate-[2deg] transition-transform duration-500 hover:rotate-0">
+              <div className="relative bg-white p-2.5 sm:p-4 pb-8 sm:pb-10 rounded-sm shadow-[0_22px_50px_-15px_rgba(11,29,23,0.28)] sm:-rotate-[2deg] transition-transform duration-500 hover:rotate-0">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#EAE2D2]">
                   <img
                     src="/images/kolkata-howrah.jpg"
@@ -43,7 +43,7 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
               </div>
 
               {/* Overlapping smaller polaroid: Victoria Memorial */}
-              <div className="absolute -bottom-2 -left-2 sm:-left-6 w-32 sm:w-40 bg-white p-1.5 sm:p-2 pb-4 sm:pb-5 shadow-[0_18px_35px_-12px_rgba(11,29,23,0.35)] -rotate-[6deg] z-20">
+              <div className="absolute -bottom-3 left-2 sm:-left-6 w-28 sm:w-40 bg-white p-1.5 sm:p-2 pb-4 sm:pb-5 shadow-[0_18px_35px_-12px_rgba(11,29,23,0.35)] -rotate-[4deg] sm:-rotate-[6deg] z-20">
                 <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#C8BEAB] border border-[#9E9481] shadow-sm" />
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
@@ -99,10 +99,10 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
               <p className="text-lg font-medium text-[#112A22]">{SITE_CONFIG.openFor}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <a
                 href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0F261F]/20 bg-[#FAF7F0] text-[#0F261F] text-sm font-medium hover:border-[#C4A062] hover:bg-white transition-all shadow-sm"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full border border-[#0F261F]/20 bg-[#FAF7F0] text-[#0F261F] text-sm font-medium hover:border-[#C4A062] hover:bg-white transition-all shadow-sm"
               >
                 <Phone className="w-4 h-4 text-[#A68247]" />
                 <span>Call Me</span>
@@ -112,7 +112,7 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0F261F]/20 bg-[#FAF7F0] text-[#0F261F] text-sm font-medium hover:border-[#C4A062] hover:bg-white transition-all shadow-sm"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full border border-[#0F261F]/20 bg-[#FAF7F0] text-[#0F261F] text-sm font-medium hover:border-[#C4A062] hover:bg-white transition-all shadow-sm"
               >
                 <MessageCircle className="w-4 h-4 text-[#A68247]" />
                 <span>WhatsApp</span>
@@ -121,7 +121,7 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
               <button
                 type="button"
                 onClick={onInviteClick}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0F261F] text-[#F3EFE6] text-sm font-medium hover:bg-[#193A2F] transition-all shadow-md hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-[#0F261F] text-[#F3EFE6] text-sm font-medium hover:bg-[#193A2F] transition-all shadow-md hover:-translate-y-0.5"
               >
                 <Handshake className="w-4 h-4 text-[#D2B47C]" />
                 <span>Invite Me</span>

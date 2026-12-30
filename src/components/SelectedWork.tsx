@@ -55,7 +55,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) 
   return (
     <section
       id="projects"
-      className="relative py-24 sm:py-32 text-[#0F261F] overflow-hidden bg-[#F2ECE0]"
+      className="relative py-20 sm:py-28 lg:py-32 text-[#0F261F] overflow-x-clip bg-[#F2ECE0]"
     >
       {/* Subtle misty sunlit mountain backdrop */}
       <img
@@ -103,8 +103,8 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) 
           </div>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-12">
+        {/* Category Filter Pills — clean horizontal swipe rail on small mobile */}
+        <div className="flex sm:flex-wrap items-center gap-2.5 mb-10 sm:mb-12 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
           {CATEGORIES.map((category) => {
             const active = activeCategory === category;
             return (
@@ -112,10 +112,10 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) 
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-all ${
+                className={`shrink-0 whitespace-nowrap min-h-[40px] px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-all ${
                   active
                     ? 'bg-[#0F261F] text-[#F3EFE6] shadow-md'
-                    : 'bg-white/80 text-[#2C423A] border border-[#0F261F]/12 hover:border-[#C4A062] hover:bg-white'
+                    : 'bg-white/85 text-[#2C423A] border border-[#0F261F]/12 hover:border-[#C4A062] hover:bg-white'
                 }`}
               >
                 {category}
@@ -200,7 +200,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) 
                       href={link.url}
                       target="_blank"
                       rel="noreferrer"
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
+                      className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-full text-xs font-semibold transition-all active:scale-95 ${
                         idx === 0
                           ? 'bg-[#0F261F] text-[#F3EFE6] hover:bg-[#193B30] shadow-sm'
                           : 'bg-white border border-[#0F261F]/18 text-[#0F261F] hover:border-[#A68247] hover:text-[#A68247]'
@@ -214,7 +214,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) 
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold text-[#A68247] hover:text-[#0F261F] transition-colors ml-auto"
+                    className="inline-flex items-center gap-1 min-h-[38px] px-2.5 py-2 text-xs font-semibold text-[#A68247] hover:text-[#0F261F] transition-colors ml-auto"
                   >
                     <span>Details</span>
                     <ArrowRight className="w-3.5 h-3.5" />

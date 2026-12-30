@@ -32,7 +32,7 @@ interface ServicesProps {
 
 export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
   return (
-    <section id="services" className="relative py-24 sm:py-32 bg-[#0B1D17] overflow-hidden">
+    <section id="services" className="relative py-20 sm:py-28 lg:py-32 bg-[#0B1D17] overflow-x-clip">
       {/* Golden peaks background */}
       <img
         src="/images/work-exchange-bg.jpg"
