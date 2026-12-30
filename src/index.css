@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0B1D17;
+    color: #F3EFE6;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-display-serif {
+  font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+}
+
+/* Subtle paper grain overlay for cream sections */
+.paper-texture {
+  background-color: #F4EFE4;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(210, 180, 124, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 80%, rgba(19, 44, 36, 0.05) 0%, transparent 45%);
+}
+
+/* Subtle emerald noise / gradient */
+.forest-card {
+  background: linear-gradient(155deg, rgba(20, 46, 38, 0.88) 0%, rgba(11, 29, 23, 0.94) 100%);
+  border: 1px solid rgba(210, 180, 124, 0.16);
+}
+
+.forest-card:hover {
+  border-color: rgba(210, 180, 124, 0.42);
+}
+
+/* Gold gradient shimmer line */
+.gold-divider {
+  background: linear-gradient(90deg, rgba(210, 180, 124, 0) 0%, rgba(210, 180, 124, 0.65) 50%, rgba(210, 180, 124, 0) 100%);
+}
+
+/* Polaroid tape */
+.polaroid-tape {
+  background: rgba(226, 214, 188, 0.72);
+  box-shadow: 0 2px 6px rgba(11, 29, 23, 0.08);
+  backdrop-filter: blur(2px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #071410;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #274F41;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D2B47C;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
