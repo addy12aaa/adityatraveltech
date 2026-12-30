@@ -102,6 +102,32 @@ export const SiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }, [data]);
 
+  // Real-time cross-tab sync so /admin instantly receives new enquiries from /
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue) as Partial<StoredPortfolioData>;
+          setData((prev) => ({
+            siteConfig: { ...prev.siteConfig, ...(parsed.siteConfig || {}) },
+            projects: Array.isArray(parsed.projects) ? parsed.projects : prev.projects,
+            diaryMoments: Array.isArray(parsed.diaryMoments) ? parsed.diaryMoments : prev.diaryMoments,
+            services: Array.isArray(parsed.services) ? parsed.services : prev.services,
+            enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : prev.enquiries,
+            adminPin:
+              typeof parsed.adminPin === 'string' && parsed.adminPin.trim()
+                ? parsed.adminPin
+                : prev.adminPin,
+          }));
+        } catch {
+          // ignore malformed sync
+        }
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   const value: SiteDataContextValue = {
     siteConfig: data.siteConfig,
     projects: data.projects,

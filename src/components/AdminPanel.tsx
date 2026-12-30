@@ -1,6 +1,8 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  Bell,
+  BellRing,
   Briefcase,
   Camera,
   CheckCircle2,
@@ -18,11 +20,14 @@ import {
   Settings,
   Trash2,
   Upload,
+  Volume2,
+  VolumeX,
   Wrench,
   X,
 } from 'lucide-react';
-import { useSiteData } from '../context/SiteDataContext';
+import { EnquiryItem, useSiteData } from '../context/SiteDataContext';
 import { DiaryMoment, ProjectItem, ProjectLink, ServiceItem } from '../data/siteData';
+import { playEnquiryAlertSound } from '../utils/alertSound';
 
 type AdminTab = 'overview' | 'projects' | 'moments' | 'services' | 'enquiries' | 'settings';
 
@@ -154,7 +159,46 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExit }) => {
   const [newPinDraft, setNewPinDraft] = useState(adminPin);
   const importRef = useRef<HTMLInputElement | null>(null);
 
+  // Live enquiry alert & sound state
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [liveAlert, setLiveAlert] = useState<EnquiryItem | null>(null);
+  const prevEnquiryCount = useRef<number>(enquiries.length);
+  const prevTopEnquiryId = useRef<string | undefined>(enquiries[0]?.id);
+
   const unreadCount = useMemo(() => enquiries.filter((e) => !e.read).length, [enquiries]);
+
+  // Trigger chime + live popup banner whenever a new enquiry arrives
+  useEffect(() => {
+    const newest = enquiries[0];
+    if (
+      unlocked &&
+      newest &&
+      newest.id !== prevTopEnquiryId.current &&
+      enquiries.length >= prevEnquiryCount.current
+    ) {
+      setLiveAlert(newest);
+      if (soundEnabled) playEnquiryAlertSound(0.28);
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        try {
+          new Notification(`New Enquiry from ${newest.name}`, {
+            body: `${newest.enquiryType}${newest.service ? ` · ${newest.service}` : ''}: ${newest.message.slice(0, 80)}`,
+          });
+        } catch {
+          // ignore notification errors
+        }
+      }
+    }
+    prevEnquiryCount.current = enquiries.length;
+    prevTopEnquiryId.current = newest?.id;
+  }, [enquiries, unlocked, soundEnabled]);
+
+  const handleTestAlert = () => {
+    playEnquiryAlertSound(0.28);
+    if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+      Notification.requestPermission().catch(() => {});
+    }
+    showToast('Alert sound tested!');
+  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -381,6 +425,31 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExit }) => {
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
+              onClick={() => {
+                setSoundEnabled((prev) => !prev);
+                if (!soundEnabled) playEnquiryAlertSound(0.22);
+              }}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full border text-xs font-medium transition-colors ${
+                soundEnabled
+                  ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                  : 'bg-white/[0.04] border-white/[0.1] text-zinc-400'
+              }`}
+              title="Toggle new enquiry sound alert"
+            >
+              {soundEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{soundEnabled ? 'Alert On' : 'Muted'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleTestAlert}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F5C576]/15 border border-[#F5C576]/35 text-[#F5C576] text-xs font-medium hover:bg-[#F5C576] hover:text-[#07080B] transition-colors"
+              title="Test alert sound & enable notifications"
+            >
+              <Bell className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Test Bell</span>
+            </button>
+            <button
+              type="button"
               onClick={onExit}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.06] border border-white/[0.12] text-xs font-medium text-white hover:border-[#F5C576] transition-colors"
             >
@@ -438,6 +507,47 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExit }) => {
           <div className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-500 text-[#07080B] text-xs font-semibold shadow-2xl animate-fade-in">
             <CheckCircle2 className="w-4 h-4" />
             <span>{toast}</span>
+          </div>
+        )}
+
+        {/* LIVE NEW ENQUIRY ALERT BANNER */}
+        {liveAlert && (
+          <div className="mb-6 rounded-2xl bg-gradient-to-r from-[#F5C576]/20 via-emerald-500/15 to-[#0D1017] border border-[#F5C576]/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xl animate-fade-in">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#F5C576] text-[#07080B] flex items-center justify-center shrink-0 animate-pulse">
+                <BellRing className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#F5C576]">
+                  New Enquiry Received!
+                </p>
+                <p className="text-sm font-semibold text-white">
+                  {liveAlert.name} — {liveAlert.enquiryType}
+                  {liveAlert.service ? ` (${liveAlert.service})` : ''}
+                </p>
+                <p className="text-xs text-zinc-300 line-clamp-1 mt-0.5">{liveAlert.message}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('enquiries');
+                  setLiveAlert(null);
+                }}
+                className="px-4 py-2 rounded-full bg-white text-[#07080B] text-xs font-semibold hover:bg-[#F5C576] transition-colors"
+              >
+                Open Inbox
+              </button>
+              <button
+                type="button"
+                onClick={() => setLiveAlert(null)}
+                className="p-2 rounded-full bg-white/10 text-zinc-300 hover:text-white"
+                aria-label="Dismiss alert"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         )}
 
