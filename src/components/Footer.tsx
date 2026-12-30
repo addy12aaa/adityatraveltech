@@ -112,6 +112,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
                 </a>
               </li>
               <li>
+                <a href="https://travoxa.vercel.app" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  Travoxa Website ↗
+                </a>
+              </li>
+              <li>
                 <a href="https://play.google.com/store/apps/details?id=com.travoxa.app" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
                   Travoxa AI App ↗
                 </a>

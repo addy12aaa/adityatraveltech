@@ -33,7 +33,7 @@ interface StoredPortfolioData {
   adminPin: string;
 }
 
-const STORAGE_KEY = 'adityatraveltech_portfolio_v1';
+const STORAGE_KEY = 'adityatraveltech_portfolio_v2';
 
 const DEFAULT_DATA: StoredPortfolioData = {
   siteConfig: SITE_CONFIG,

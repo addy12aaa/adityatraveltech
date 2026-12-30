@@ -21,7 +21,7 @@ const MARQUEE_ITEMS = [
 const STATS = [
   { value: '02', label: 'Startups Founded' },
   { value: '03', label: 'Play Store Apps' },
-  { value: '07+', label: 'Live Products' },
+  { value: '08+', label: 'Live Products' },
   { value: 'IN', label: 'Travelling India' },
 ];
 

@@ -321,6 +321,46 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
+    id: 'travoxa-website',
+    title: 'Travoxa — AI Travel & Discovery Website',
+    category: 'Websites & Platforms',
+    badge: 'Live Website',
+    ecosystem: 'Travoxa Startup',
+    summary:
+      'Flagship web platform for Travoxa ("Discover India’s Hidden Wonders") featuring curated tours, Travoxa AI planning, Backpackers hub, Travoxa Circle & free itinerary enquiries.',
+    description:
+      'Built the full web platform for Travoxa (travoxa.vercel.app) — a modern travel startup platform helping travellers discover hidden destinations across India, plan trips with Travoxa AI, join backpacker crews, read travel blogs, and request personalized itineraries within 24 hours.',
+    challenge:
+      'Indian travellers often rely on scattered blogs and outdated tour PDFs without an engaging, AI-powered platform built around modern discovery and community travel.',
+    solution:
+      'Designed a crisp, editorial-grade travel web app combining full-bleed hero storytelling, category discovery menus (Tour, Travoxa AI, Discovery, Backpackers, Explore, Travoxa Circle, Blog), user login, and a frictionless free enquiry card.',
+    impact: [
+      'Live web platform at travoxa.vercel.app',
+      'Paired with published Travoxa Android App on Play Store',
+      'Personalized 24-hour itinerary enquiry funnel',
+    ],
+    deliverables: [
+      'Startup Web Platform',
+      'Travoxa AI Discovery Flow',
+      'Backpacker & Circle Sections',
+      'Free Itinerary Enquiry Funnel',
+      'User Auth / Login UX',
+    ],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    image: '/images/projects/travoxa-website.jpg',
+    links: [
+      { label: 'Visit travoxa.vercel.app', url: 'https://travoxa.vercel.app', kind: 'live' },
+      {
+        label: 'Play Store App',
+        url: 'https://play.google.com/store/apps/details?id=com.travoxa.app',
+        kind: 'playstore',
+      },
+    ],
+    year: '2026',
+    developer: 'Aditya Pathak Apps',
+    featured: true,
+  },
+  {
     id: 'travoxa-app',
     title: 'Travoxa: Your AI Trip Planner',
     category: 'Mobile Apps',
