@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -41,10 +41,32 @@ const LinkIcon: React.FC<{ kind: ProjectLink['kind']; className?: string }> = ({
   }
 };
 
+function getSafeHostname(rawUrl?: string): string {
+  if (!rawUrl) return 'adityatraveltech.vercel.app';
+  try {
+    return new URL(rawUrl).hostname.replace(/^www\./, '');
+  } catch {
+    return 'adityatraveltech.vercel.app';
+  }
+}
+
 export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) => {
   const { projects: PROJECTS } = useSiteData();
   const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selectedProject]);
 
   const filtered =
     activeCategory === 'All'
@@ -111,9 +133,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) 
         {/* Museum-grade dark Bento Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {filtered.map((project) => {
-            const primaryHost = project.links[0]?.url
-              ? new URL(project.links[0].url).hostname.replace(/^www\./, '')
-              : 'adityatraveltech.vercel.app';
+            const primaryHost = getSafeHostname(project.links[0]?.url);
 
             return (
               <article
@@ -144,6 +164,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) 
                   <img
                     src={project.image}
                     alt={project.title}
+                    loading="lazy"
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C10]/80 via-transparent to-transparent" />
@@ -236,6 +257,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onEnquireProject }) 
                 <img
                   src="/images/projects/musafir-cafe.jpg"
                   alt="Musafir Cafe Website and Restaurant POS Billing"
+                  loading="lazy"
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0B0D12]/90 via-transparent to-transparent" />

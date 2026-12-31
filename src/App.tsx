@@ -1,18 +1,22 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Briefcase, MessageCircle, Send } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TravelDiary } from './components/TravelDiary';
 import { CurrentlyHere } from './components/CurrentlyHere';
 import { SelectedWork } from './components/SelectedWork';
+import { HowIWork } from './components/HowIWork';
 import { Toolkit } from './components/Toolkit';
 import { TravelJournal } from './components/TravelJournal';
 import { Services } from './components/Services';
 import { WorkExchange } from './components/WorkExchange';
 import { ContactSection, EnquiryType } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { AdminPanel } from './components/AdminPanel';
 import { useSiteData } from './context/SiteDataContext';
+
+const AdminPanel = lazy(() =>
+  import('./components/AdminPanel').then((mod) => ({ default: mod.AdminPanel }))
+);
 
 function isAdminRoute() {
   if (typeof window === 'undefined') return false;
@@ -39,12 +43,6 @@ export function App() {
     };
   }, []);
 
-  const openAdmin = () => {
-    window.history.pushState({}, '', '/admin');
-    setShowAdmin(true);
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  };
-
   const exitAdmin = () => {
     window.history.pushState({}, '', '/');
     setShowAdmin(false);
@@ -52,7 +50,17 @@ export function App() {
   };
 
   if (showAdmin) {
-    return <AdminPanel onExit={exitAdmin} />;
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#07080B] text-zinc-300 flex items-center justify-center font-mono-tech text-xs">
+            Loading workspace...
+          </div>
+        }
+      >
+        <AdminPanel onExit={exitAdmin} />
+      </Suspense>
+    );
   }
 
   const scrollToContact = () => {
@@ -95,6 +103,7 @@ export function App() {
       <main>
         <Hero onInviteWorkExchange={handleInviteWorkExchange} />
         <SelectedWork onEnquireProject={handleEnquireProject} />
+        <HowIWork />
         <Services onSelectService={handleSelectService} />
         <Toolkit />
         <CurrentlyHere onInviteClick={handleInviteWorkExchange} />
@@ -107,7 +116,7 @@ export function App() {
           prefillMessage={prefillMessage}
         />
       </main>
-      <Footer onOpenAdmin={openAdmin} />
+      <Footer />
 
       {/* Sleek Mobile Quick-Action Bottom Dock */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pt-2 pb-safe pointer-events-none">

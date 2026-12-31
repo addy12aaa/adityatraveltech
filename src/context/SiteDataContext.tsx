@@ -44,6 +44,12 @@ const DEFAULT_DATA: StoredPortfolioData = {
   adminPin: '2026',
 };
 
+function mergeMissingDefaults<T extends { id: string }>(stored: T[], defaults: T[]): T[] {
+  const existingIds = new Set(stored.map((item) => item.id));
+  const missing = defaults.filter((item) => !existingIds.has(item.id));
+  return missing.length > 0 ? [...stored, ...missing] : stored;
+}
+
 function loadStoredData(): StoredPortfolioData {
   if (typeof window === 'undefined') return DEFAULT_DATA;
   try {
@@ -52,8 +58,12 @@ function loadStoredData(): StoredPortfolioData {
     const parsed = JSON.parse(raw) as Partial<StoredPortfolioData>;
     return {
       siteConfig: { ...SITE_CONFIG, ...(parsed.siteConfig || {}) },
-      projects: Array.isArray(parsed.projects) ? parsed.projects : PROJECTS,
-      diaryMoments: Array.isArray(parsed.diaryMoments) ? parsed.diaryMoments : DIARY_MOMENTS,
+      projects: Array.isArray(parsed.projects)
+        ? mergeMissingDefaults(parsed.projects, PROJECTS)
+        : PROJECTS,
+      diaryMoments: Array.isArray(parsed.diaryMoments)
+        ? mergeMissingDefaults(parsed.diaryMoments, DIARY_MOMENTS)
+        : DIARY_MOMENTS,
       services: Array.isArray(parsed.services) ? parsed.services : SERVICES,
       enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : [],
       adminPin: typeof parsed.adminPin === 'string' && parsed.adminPin.trim() ? parsed.adminPin : '2026',

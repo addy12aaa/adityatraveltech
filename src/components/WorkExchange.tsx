@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Handshake,
@@ -26,6 +26,19 @@ interface WorkExchangeProps {
 
 export const WorkExchange: React.FC<WorkExchangeProps> = ({ onInviteWorkExchange }) => {
   const [showHowItWorks, setShowHowItWorks] = useState(false);
+
+  useEffect(() => {
+    if (!showHowItWorks) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowHowItWorks(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [showHowItWorks]);
 
   return (
     <section id="work-exchange" className="relative py-24 sm:py-32 bg-obsidian-dots overflow-x-clip border-t border-white/[0.06]">
@@ -77,6 +90,7 @@ export const WorkExchange: React.FC<WorkExchangeProps> = ({ onInviteWorkExchange
               <img
                 src="/images/real/aditya-camera.jpg"
                 alt="Aditya Pathak shooting real content with Nikon DSLR"
+                loading="lazy"
                 className="w-full h-full object-cover object-[50%_20%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0B0D12]/80 via-transparent to-transparent" />

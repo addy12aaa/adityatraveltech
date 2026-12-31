@@ -27,6 +27,19 @@ export const TravelDiary: React.FC = () => {
     return () => window.removeEventListener('resize', updateStep);
   }, []);
 
+  useEffect(() => {
+    if (!selectedMoment) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedMoment(null);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selectedMoment]);
+
   const getOffset = (index: number) => {
     let diff = index - activeIndex;
     if (diff > count / 2) diff -= count;
@@ -130,6 +143,7 @@ export const TravelDiary: React.FC = () => {
                 <img
                   src={moment.image}
                   alt={moment.title}
+                  loading="lazy"
                   className={`w-full h-full ${
                     moment.id === 'river-ghat-boats' ? 'object-contain bg-[#0B0D12]' : 'object-cover'
                   }`}

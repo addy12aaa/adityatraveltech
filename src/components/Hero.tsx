@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Handshake, Instagram, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, Github, Handshake, Instagram, MapPin, Sparkles } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
 
 interface HeroProps {
@@ -14,19 +14,24 @@ const MARQUEE_ITEMS = [
   'Freelance Websites & Apps',
   'Restaurant POS & Billing',
   'Google Play Publisher',
+  'KRYZE Luxury Fashion',
+  'Yepplo Service Apartments',
   '@aditya.traveltech',
   'Budge Budge Alert',
 ];
 
-const STATS = [
-  { value: '02', label: 'Startups Founded' },
-  { value: '03', label: 'Play Store Apps' },
-  { value: '08+', label: 'Live Products' },
-  { value: 'IN', label: 'Travelling India' },
-];
-
 export const Hero: React.FC<HeroProps> = ({ onInviteWorkExchange }) => {
-  const { siteConfig: SITE_CONFIG } = useSiteData();
+  const { siteConfig: SITE_CONFIG, projects } = useSiteData();
+  const playStoreCount = projects.filter((p) =>
+    p.links.some((l) => l.kind === 'playstore')
+  ).length;
+
+  const stats = [
+    { value: '02', label: 'Startups Founded' },
+    { value: String(playStoreCount).padStart(2, '0'), label: 'Play Store Apps' },
+    { value: `${String(projects.length).padStart(2, '0')}+`, label: 'Live Products' },
+    { value: 'IN', label: 'Travelling India' },
+  ];
   return (
     <section
       id="top"
@@ -99,11 +104,22 @@ export const Hero: React.FC<HeroProps> = ({ onInviteWorkExchange }) => {
                 <Instagram className="w-4 h-4 text-pink-400" />
                 <span>@{SITE_CONFIG.instagramHandle}</span>
               </a>
+
+              <a
+                href={SITE_CONFIG.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+                className="inline-flex items-center justify-center gap-2 min-h-[50px] px-4 py-3.5 rounded-full bg-white/[0.03] border border-white/[0.1] text-zinc-300 text-sm font-medium hover:border-white/40 hover:text-white transition-all duration-200"
+              >
+                <Github className="w-4 h-4" />
+                <span className="sm:hidden">GitHub</span>
+              </a>
             </div>
 
             {/* Clean mono stats strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-xl pt-6 border-t border-white/[0.08]">
-              {STATS.map((s) => (
+              {stats.map((s) => (
                 <div key={s.label}>
                   <p className="font-mono-tech text-2xl sm:text-[1.7rem] font-medium text-white tracking-tight">
                     {s.value}

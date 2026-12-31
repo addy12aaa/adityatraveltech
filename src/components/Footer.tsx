@@ -1,16 +1,27 @@
-import React from 'react';
-import { ArrowRight, ArrowUpRight, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, ArrowUpRight, Github, Instagram, Mail, MapPin, MessageCircle, ShieldCheck, X } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
 
-interface FooterProps {
-  onOpenAdmin: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
+export const Footer: React.FC = () => {
   const { siteConfig: SITE_CONFIG } = useSiteData();
+  const [showPrivacy, setShowPrivacy] = useState(false);
+
   const whatsappHref = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     SITE_CONFIG.whatsappPrefill
   )}`;
+
+  useEffect(() => {
+    if (!showPrivacy) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowPrivacy(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [showPrivacy]);
 
   return (
     <footer className="bg-[#050608] text-zinc-200 border-t border-white/[0.07]">
@@ -82,6 +93,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
             <ul className="space-y-2.5 text-sm text-zinc-400">
               {[
                 { label: 'Work', href: '#projects' },
+                { label: 'Process', href: '#process' },
                 { label: 'Services', href: '#services' },
                 { label: 'Stack', href: '#toolkit' },
                 { label: 'Diary', href: '#diary' },
@@ -127,6 +139,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
                 </a>
               </li>
               <li>
+                <a href="https://kryze-fashion.vercel.app" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  KRYZE Fashion ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://yepplo-service-apartments.vercel.app" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                  Yepplo Apartments ↗
+                </a>
+              </li>
+              <li>
                 <a href="https://budge-budge-college-alert.vercel.app" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
                   Budge Budge Alert ↗
                 </a>
@@ -167,6 +189,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
                 <span>Instagram</span>
               </a>
               <a
+                href={SITE_CONFIG.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.12] text-xs font-medium text-white hover:border-white/40 transition-colors"
+              >
+                <Github className="w-3.5 h-3.5 text-zinc-200" />
+                <span>GitHub</span>
+              </a>
+              <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.12] text-xs font-medium text-white hover:border-[#F5C576]/60 transition-colors"
               >
@@ -184,15 +215,58 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
               <p className="font-mono-tech text-[11px]">Built with React · TypeScript · Vercel</p>
               <button
                 type="button"
-                onClick={onOpenAdmin}
-                className="font-mono-tech text-[11px] text-zinc-600 hover:text-[#F5C576] transition-colors"
+                onClick={() => setShowPrivacy(true)}
+                className="font-mono-tech text-[11px] text-zinc-400 hover:text-[#F5C576] transition-colors"
               >
-                Admin
+                Privacy &amp; Terms
               </button>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Privacy & Terms Modal */}
+      {showPrivacy && (
+        <div
+          className="fixed inset-0 z-50 bg-black/82 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in"
+          onClick={() => setShowPrivacy(false)}
+        >
+          <div
+            className="relative w-full max-w-lg rounded-2xl bg-[#0D1017] border border-white/[0.12] p-6 sm:p-8 text-zinc-200 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowPrivacy(false)}
+              aria-label="Close privacy policy"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#F5C576] hover:text-[#07080B] transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="inline-flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#F5C576] mb-2">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Privacy &amp; Terms</span>
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-4">Your data stays yours</h3>
+
+            <div className="space-y-3.5 text-sm text-zinc-300 leading-relaxed">
+              <p>
+                <strong className="text-white">Enquiry details:</strong> Any name, email, phone number, or message you submit is used solely to reply to your project or work-exchange enquiry. Nothing is sold, rented, or shared with third-party advertisers.
+              </p>
+              <p>
+                <strong className="text-white">Browser storage:</strong> This site stores lightweight preferences locally in your browser. It does not run invasive ad trackers or cross-site cookies.
+              </p>
+              <p>
+                <strong className="text-white">External links:</strong> Links to Google Play Store, GitHub, Instagram, WhatsApp, and live client websites follow their respective privacy policies.
+              </p>
+              <p>
+                <strong className="text-white">Project terms:</strong> Freelance and work-exchange collaborations always agree on scope, deliverables, timeline, and pricing upfront before work begins.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 };

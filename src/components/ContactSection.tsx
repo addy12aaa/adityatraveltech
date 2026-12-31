@@ -51,6 +51,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [company, setCompany] = useState('');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [deliveredRemote, setDeliveredRemote] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     if (preselectedType) setEnquiryType(preselectedType);
@@ -64,11 +67,63 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     if (prefillMessage) setMessage(prefillMessage);
   }, [prefillMessage]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+
+    setSubmitting(true);
+    setSubmitError(null);
+    setDeliveredRemote(false);
+
+    // Always store locally for the /admin preview console
     addEnquiry({ enquiryType, service, name, email, phone, company, message });
-    setSubmitted(true);
+
+    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+    const formspreeUrl = import.meta.env.VITE_FORMSPREE_URL as string | undefined;
+
+    try {
+      if (web3FormsKey) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            subject: `[Portfolio] ${enquiryType} — ${name}`,
+            from_name: name,
+            email,
+            phone,
+            company,
+            service,
+            message,
+          }),
+        });
+        if (!res.ok) throw new Error('Could not deliver via Web3Forms.');
+        setDeliveredRemote(true);
+      } else if (formspreeUrl) {
+        const res = await fetch(formspreeUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            enquiryType,
+            service,
+            name,
+            email,
+            phone,
+            company,
+            message,
+          }),
+        });
+        if (!res.ok) throw new Error('Could not deliver via Formspree.');
+        setDeliveredRemote(true);
+      }
+    } catch {
+      setSubmitError(
+        'Direct email delivery failed right now — please tap WhatsApp or Email below so your message reaches me immediately.'
+      );
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const formattedWhatsappMessage = () => {
@@ -159,10 +214,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 mb-5">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
-                  <h4 className="text-2xl font-bold text-white mb-2">Ready to send, {name}!</h4>
-                  <p className="text-sm text-zinc-400 max-w-md mx-auto mb-7 leading-relaxed">
-                    Choose WhatsApp or Email below to send your <strong className="text-[#F5C576]">{enquiryType}</strong> directly.
+                  <h4 className="text-2xl font-bold text-white mb-2">
+                    {deliveredRemote ? `Message sent, ${name}!` : `Ready to send, ${name}!`}
+                  </h4>
+                  <p className="text-sm text-zinc-400 max-w-md mx-auto mb-4 leading-relaxed">
+                    {deliveredRemote ? (
+                      <>
+                        Your <strong className="text-[#F5C576]">{enquiryType}</strong> has been delivered. For an even faster reply, you can also ping me on WhatsApp below.
+                      </>
+                    ) : (
+                      <>
+                        Choose WhatsApp or Email below to send your <strong className="text-[#F5C576]">{enquiryType}</strong> directly.
+                      </>
+                    )}
                   </p>
+                  {submitError && (
+                    <p className="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-2.5 max-w-md mx-auto mb-5">
+                      {submitError}
+                    </p>
+                  )}
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <a
                       href={formattedWhatsappMessage()}
@@ -308,10 +378,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-white text-[#07080B] text-sm font-semibold hover:bg-[#F5C576] transition-all shadow-lg hover:-translate-y-0.5"
+                      disabled={submitting}
+                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-white text-[#07080B] text-sm font-semibold hover:bg-[#F5C576] transition-all shadow-lg hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <Send className="w-4 h-4" />
-                      <span>Send enquiry</span>
+                      <span>{submitting ? 'Sending...' : 'Send enquiry'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 

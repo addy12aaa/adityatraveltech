@@ -25,6 +25,7 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
                 <img
                   src="/images/kolkata-howrah.jpg"
                   alt="Howrah Bridge and Hooghly River ferry in Kolkata"
+                  loading="lazy"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -32,6 +33,7 @@ export const CurrentlyHere: React.FC<CurrentlyHereProps> = ({ onInviteClick }) =
                 <img
                   src="/images/real/aditya-camera.jpg"
                   alt="Aditya Pathak capturing real visuals with Nikon DSLR"
+                  loading="lazy"
                   className="w-full h-full object-cover object-[50%_18%] hover:scale-105 transition-transform duration-500"
                 />
               </div>

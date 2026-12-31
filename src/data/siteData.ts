@@ -62,6 +62,7 @@ export const SITE_CONFIG = {
   whatsappNumber: '917449443669',
   instagramHandle: 'aditya.traveltech',
   instagramUrl: 'https://instagram.com/aditya.traveltech',
+  githubUrl: 'https://github.com/addy12aaa',
   whatsappPrefill:
     'Hi Aditya! I saw your portfolio (adityatraveltech.vercel.app) and would love to discuss a project or barter collaboration.',
   portraitImage: '/images/real/hero-chai.jpg',
@@ -434,6 +435,85 @@ export const PROJECTS: ProjectItem[] = [
       'Counter-ready Fast Touch Interface',
       'Built-in CRM & Order History',
       'Paired with Public Brand Website',
+    ],
+    year: '2026',
+    developer: 'Aditya Pathak',
+    featured: true,
+  },
+  {
+    id: 'kryze-fashion',
+    title: 'KRYZE — Royal Luxury Fashion Storefront',
+    category: 'Websites & Platforms',
+    badge: 'Live E-Commerce',
+    summary:
+      'Flagship luxury fashion storefront ("Maison Kryze") featuring Men & Women collections, pure leather, linen & Giza cotton showcases, quick view, cart, wishlist & multi-currency checkout.',
+    description:
+      'Designed and built the flagship web storefront for KRYZE (kryze-fashion.vercel.app) — a royal luxury fashion experience crafted around full-grain leather, Belgian flax linen, and Giza cotton. Includes a full-bleed campaign hero carousel, dual Men & Women house navigation, product quick view, search modal, wishlist, cart drawer, checkout flow, account modal, and currency switcher.',
+    challenge:
+      'Luxury apparel stores need editorial, campaign-grade visual storytelling without sacrificing smooth e-commerce navigation, fast browsing, or mobile checkout usability.',
+    solution:
+      'Built a dark obsidian-and-gold Vite + React + TypeScript storefront with interactive product quick views, real-time search, slide-over cart and wishlist drawers, reviews, fabric stories, and multi-currency price formatting.',
+    impact: [
+      'Live production storefront at kryze-fashion.vercel.app',
+      'Full Men & Women shopping UX: cart, wishlist & checkout',
+      'Campaign-grade responsive design & multi-currency support',
+    ],
+    deliverables: [
+      'Luxury Brand Storefront',
+      'Campaign Hero Carousel',
+      'Product Quick View & Search',
+      'Cart, Wishlist & Checkout UI',
+      'Fabric Story & Reviews Sections',
+    ],
+    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vercel'],
+    image:
+      'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1200&q=80',
+    links: [
+      { label: 'Visit kryze-fashion', url: 'https://kryze-fashion.vercel.app', kind: 'live' },
+      { label: 'GitHub', url: 'https://github.com/addy12aaa/kryze-fashion', kind: 'github' },
+    ],
+    year: '2026',
+    developer: 'Aditya Pathak',
+    featured: true,
+  },
+  {
+    id: 'yepplo-service-apartments',
+    title: 'Yepplo — Service Apartments & Holiday Homes',
+    category: 'Websites & Platforms',
+    badge: 'Live Booking Frontend',
+    summary:
+      'Hospitality & holiday home booking storefront showcasing curated stays across Kolkata, Darjeeling, Shillong, Mumbai & Bangalore with search, property modals & FAQs.',
+    description:
+      'Built the modern booking frontend for Yepplo Service Apartments & Holiday Homes (yepplo-service-apartments.vercel.app). Travellers can browse verified stays across Kolkata (Ruby & Salt Lake), Darjeeling, Shillong, Mumbai, and Bangalore with hero search, rich property cards, detailed amenity modals, side drawer navigation, and an FAQ section.',
+    challenge:
+      'Service apartment guests often struggle with cluttered listing portals that hide real amenities, room types, and clear booking details on mobile devices.',
+    solution:
+      'Engineered a clean, fast Vite + React + TypeScript hospitality frontend featuring location-based search, structured 2BHK/3BHK/4BHK & villa cards, interactive property modals, kitchen & amenity highlights, and instant FAQ access.',
+    impact: [
+      'Live booking frontend at yepplo-service-apartments.vercel.app',
+      'Curated multi-city stays (Kolkata, Darjeeling, Shillong, Mumbai, Bangalore)',
+      'Fast mobile-first property browsing & modal inspection',
+    ],
+    deliverables: [
+      'Hospitality Booking Frontend',
+      'Hero Search & Filter UX',
+      'Multi-City Property Showcase',
+      'Interactive Property Detail Modals',
+      'FAQ & Side Drawer Navigation',
+    ],
+    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vercel'],
+    image: '/images/projects/yepplo-apartments.jpg',
+    links: [
+      {
+        label: 'Visit Yepplo',
+        url: 'https://yepplo-service-apartments.vercel.app',
+        kind: 'live',
+      },
+      {
+        label: 'GitHub',
+        url: 'https://github.com/addy12aaa/yepplo-service-apartments',
+        kind: 'github',
+      },
     ],
     year: '2026',
     developer: 'Aditya Pathak',
